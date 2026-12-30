@@ -1,0 +1,3573 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My wedding | ប្រព័ន្ធគ្រប់គ្រងមង្គលការ</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Khmer Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@300;400;700&family=Great+Vibes&family=Moul&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            khmer: ['Battambang', 'sans-serif'],
+            moul: ['Moul', 'serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              200: '#fecdd3',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+            },
+            gold: {
+              400: '#d4af37',
+              500: '#c5a059',
+              600: '#9e7b3b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Battambang', sans-serif;
+      background-color: #fff1f2;
+      color: #1f2937;
+    }
+    .font-moul {
+      font-family: 'Moul', serif;
+      line-height: 1.9;
+      padding-top: 0.25em;
+      padding-bottom: 0.15em;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #fff1f2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #fda4af;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #e11d48;
+    }
+    /* Floating Badge Bounce */
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+    .animate-float {
+      animation: floatBadge 2.5s ease-in-out infinite;
+    }
+    /* Royal Deep Crimson (ពណ៌ឈាមជ្រូក) & Gold Damask Pattern Styles */
+    .font-script { font-family: 'Great Vibes', cursive; }
+    /* Royal Deep Crimson (ពណ៌ឈាមជ្រូក) & Gold Styles */
+    .font-script { font-family: 'Great Vibes', cursive; }
+    .royal-card-bg {
+      background-color: #4a0408;
+      background-image:
+        radial-gradient(circle at 50% 22%, rgba(212, 175, 55, 0.16) 0%, transparent 48%),
+        radial-gradient(circle at 50% 50%, rgba(145, 10, 18, 0.35) 0%, rgba(34, 1, 4, 0.94) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76' viewBox='0 0 76 76'%3E%3Cg fill='none' stroke='%23e5c17b' stroke-opacity='0.14' stroke-width='1'%3E%3Cpath d='M38 6 L46 20 L60 28 L46 36 L38 50 L30 36 L16 28 L30 20 Z'/%3E%3Cpath d='M38 14 C42 22, 44 24, 52 28 C44 32, 42 34, 38 42 C34 34, 32 32, 24 28 C32 24, 34 22, 38 14 Z'/%3E%3Ccircle cx='38' cy='28' r='3' fill='%23e5c17b' fill-opacity='0.12'/%3E%3Cpath d='M0 0 L12 12 M76 0 L64 12 M0 76 L12 64 M76 76 L64 64' stroke-opacity='0.1'/%3E%3Ccircle cx='0' cy='0' r='8' stroke-opacity='0.1'/%3E%3Ccircle cx='76' cy='0' r='8' stroke-opacity='0.1'/%3E%3Ccircle cx='0' cy='76' r='8' stroke-opacity='0.1'/%3E%3Ccircle cx='76' cy='76' r='8' stroke-opacity='0.1'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat, no-repeat, repeat;
+      background-size: cover, cover, 76px 76px;
+      background-position: center, center, center;
+      color: #f6e3b4;
+      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.7);
+    }
+    .royal-card-bg::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(229, 193, 123, 0.28);
+      border-radius: 2rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+    /* Full-screen fix: smooth unified background without horizontal seam */
+    #royal-card-frame.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      border-radius: 0;
+      border: none;
+      background-attachment: fixed;
+      background-size: cover, 140px 140px;
+    }
+    .royal-card-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(77, 8, 17, 0.2) 0%, rgba(36, 2, 6, 0.45) 100%);
+      pointer-events: none;
+    }
+    .gold-text {
+      background: linear-gradient(110deg, #c99e32 0%, #f3d991 32%, #fffdf0 50%, #f3d991 68%, #c99e32 100%);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+      animation: goldTextShine 4.5s linear infinite;
+      line-height: 1.9;
+      padding-top: 0.25em;
+      padding-bottom: 0.15em;
+      overflow: visible;
+    }
+    @keyframes goldTextShine {
+      0% { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #f9e7b2 0%, #d4af37 50%, #f3d991 100%);
+      color: #3d060c;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 244, 204, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(255, 236, 179, 0.75);
+      transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+    }
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), 0 0 18px rgba(212, 175, 55, 0.4);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #f3d991 0%, #d4af37 50%, #f9e7b2 100%);
+      color: #3d060c;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 236, 179, 0.6);
+    }
+    .gold-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .wax-seal-btn {
+      background: radial-gradient(circle at 35% 30%, #f5d68a 0%, #d4a34c 52%, #9e6e24 100%);
+      box-shadow:
+        0 10px 26px rgba(62, 34, 24, 0.55),
+        inset 0 2px 5px rgba(255, 246, 210, 0.75),
+        inset 0 -3px 6px rgba(96, 62, 16, 0.55);
+      border-radius: 46% 54% 51% 49% / 48% 46% 54% 52%;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .wax-seal-btn.lit {
+      transform: scale(1.12);
+      filter: brightness(1.18) drop-shadow(0 0 22px rgba(251, 191, 36, 0.9));
+    }
+    .match-slider-track {
+      position: relative;
+      width: 240px;
+      height: 16px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 100%);
+      border: 1.5px solid rgba(255, 232, 200, 0.55);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .match-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      cursor: grab;
+      margin: 0;
+    }
+    .match-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #f87171 0%, #b91c1c 65%, #7f1d1d 100%);
+      border: 2px solid #fde68a;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      cursor: grab;
+    }
+    .royal-photo-frame {
+      box-shadow:
+        0 0 0 2px rgba(255, 255, 255, 0.8),
+        0 14px 32px rgba(138, 31, 54, 0.16);
+    }
+    .glass-nav {
+      background: rgba(66, 6, 14, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 193, 123, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .royal-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 193, 123, 0.45) transparent;
+    }
+    .royal-scroll::-webkit-scrollbar { width: 4px; }
+    .royal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(229, 193, 123, 0.45);
+      border-radius: 9999px;
+    }
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0) scale(0.9); opacity: 0.3; }
+      50% { transform: translateY(-14px) scale(1.2); opacity: 0.85; }
+    }
+    @keyframes petalFall {
+      0% { transform: translateY(-20px) rotate(0deg) translateX(0); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(680px) rotate(260deg) translateX(25px); opacity: 0; }
+    }
+    @keyframes pulseTap {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    @keyframes waxBreath {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 26px rgba(62, 34, 24, 0.55), 0 0 0 0 rgba(212, 175, 55, 0.45), inset 0 2px 5px rgba(255, 246, 210, 0.75);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 14px 34px rgba(62, 34, 24, 0.6), 0 0 28px 6px rgba(251, 191, 36, 0.45), inset 0 2px 8px rgba(255, 250, 220, 0.95);
+      }
+    }
+    @keyframes slowZoom {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    .wax-seal-btn {
+      animation: waxBreath 3.2s ease-in-out infinite;
+    }
+    .wax-seal-btn.lit {
+      animation: none;
+    }
+    .hero-photo-zoom {
+      animation: slowZoom 12s ease-in-out infinite;
+    }
+    .float-soft {
+      animation: floatSoft 4s ease-in-out infinite;
+    }
+    .gold-btn {
+      position: relative;
+      overflow: hidden;
+    }
+    .gold-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: translateX(-120%) skewX(-20deg);
+      animation: shimmerSweep 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes coverTextRise {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .cover-anim {
+      opacity: 0;
+      animation: coverTextRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .cover-delay-1 { animation-delay: 0.12s; }
+    .cover-delay-2 { animation-delay: 0.38s; }
+    .cover-delay-3 { animation-delay: 0.58s; }
+    .cover-delay-4 { animation-delay: 0.78s; }
+    .cover-delay-5 { animation-delay: 0.98s; }
+    .reveal-section {
+      opacity: 1;
+    }
+    .scroll-pop {
+      opacity: 0;
+      transform: translateY(22px) scale(0.95);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      will-change: opacity, transform;
+    }
+    .scroll-pop.is-popped {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .gold-shimmer {
+      background: linear-gradient(90deg, #9f1239 0%, #c89d54 35%, #9f1239 70%, #be123c 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 5s linear infinite;
+    }
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .sparkle-dot {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 8px #f9a8d4;
+      animation: sparkleFloat 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .petal-el {
+      position: absolute;
+      width: 11px;
+      height: 15px;
+      background: linear-gradient(135deg, #fce7f3 0%, #f472b6 100%);
+      border-radius: 80% 10% 80% 10%;
+      opacity: 0;
+      animation: petalFall 9s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes butterflyFlight {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.4) rotate(var(--rot-start, -15deg));
+      }
+      12% {
+        opacity: 1;
+      }
+      50% {
+        transform: translate3d(var(--tx-mid, 45px), var(--ty-mid, -170px), 0) scale(var(--sc, 1)) rotate(var(--rot-mid, 12deg));
+      }
+      85% {
+        opacity: 0.95;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--tx-end, -30px), var(--ty-end, -420px), 0) scale(0.75) rotate(var(--rot-end, -10deg));
+      }
+    }
+    @keyframes wingFlapLeft {
+      0%, 100% { transform: scaleX(1) rotate(0deg); }
+      50% { transform: scaleX(0.32) rotate(-14deg); }
+    }
+    @keyframes wingFlapRight {
+      0%, 100% { transform: scaleX(1) rotate(0deg); }
+      50% { transform: scaleX(0.32) rotate(14deg); }
+    }
+    @keyframes sparkleBurst {
+      0% { opacity: 0; transform: translate3d(0,0,0) scale(0.2); }
+      25% { opacity: 1; transform: translate3d(calc(var(--sx) * 0.4), calc(var(--sy) * 0.4), 0) scale(1.2); }
+      100% { opacity: 0; transform: translate3d(var(--sx), var(--sy), 0) scale(0.3); }
+    }
+    .butterfly-wrap {
+      position: absolute;
+      pointer-events: none;
+      z-index: 45;
+      animation: butterflyFlight var(--dur, 3.2s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay, 0s) forwards;
+      filter: drop-shadow(0 4px 10px rgba(212, 175, 55, 0.45));
+    }
+    .butterfly-wing-l {
+      transform-origin: 20px 20px;
+      animation: wingFlapLeft 0.28s ease-in-out infinite;
+    }
+    .butterfly-wing-r {
+      transform-origin: 20px 20px;
+      animation: wingFlapRight 0.28s ease-in-out infinite;
+    }
+    .burst-sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #ffffff 0%, #fceabb 55%, #d4af37 100%);
+      box-shadow: 0 0 10px #fceabb;
+      pointer-events: none;
+      z-index: 44;
+      animation: sparkleBurst 1.6s ease-out forwards;
+    }
+    .envelope-overlay {
+      background-color: #6b060a;
+      background-image: radial-gradient(circle at 50% 45%, rgba(168, 12, 18, 0.35) 0%, rgba(56, 2, 5, 0.88) 100%);
+      background-repeat: no-repeat;
+      background-size: cover;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.75s ease;
+    }
+    .envelope-overlay.opened {
+      transform: translateY(-102%) scale(0.98);
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* Pre-Invitation Photo Intro Slideshow */
+    .intro-slideshow {
+      background: #220206;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+    .intro-slideshow.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .intro-slide-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+      opacity: 0;
+      transform: scale(1.12);
+      filter: brightness(0.85);
+      transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .intro-slide-img.is-active {
+      opacity: 1;
+      animation: kenBurnsAlt1 3.4s ease-out forwards;
+    }
+    .intro-slide-img.kb-2.is-active {
+      animation: kenBurnsAlt2 3.4s ease-out forwards;
+    }
+    .intro-slide-img.kb-3.is-active {
+      animation: kenBurnsAlt3 3.4s ease-out forwards;
+    }
+    .intro-slide-img.kb-4.is-active {
+      animation: kenBurnsAlt4 3.4s ease-out forwards;
+    }
+    @keyframes kenBurnsAlt1 {
+      0% { transform: scale(1.14) translate(0%, 0%); }
+      100% { transform: scale(1.0) translate(-1.5%, -1%); }
+    }
+    @keyframes kenBurnsAlt2 {
+      0% { transform: scale(1.02) translate(-2%, 1%); }
+      100% { transform: scale(1.14) translate(1.5%, -1.5%); }
+    }
+    @keyframes kenBurnsAlt3 {
+      0% { transform: scale(1.12) translate(2%, -1%); }
+      100% { transform: scale(1.0) translate(-1%, 1.5%); }
+    }
+    @keyframes kenBurnsAlt4 {
+      0% { transform: scale(1.04) translate(0%, 1.5%); }
+      100% { transform: scale(1.15) translate(0%, -1.5%); }
+    }
+    @keyframes captionPop {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      18% { opacity: 1; transform: translateY(0) scale(1); }
+      85% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-8px) scale(0.98); }
+    }
+    .intro-caption-anim {
+      animation: captionPop 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes introProgress {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    /* Luxury Gallery Cards & Lightbox */
+    .gal-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.1rem;
+      border: 1.5px solid rgba(229, 193, 123, 0.55);
+      background: #3d060c;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, border-color 0.45s ease;
+      cursor: pointer;
+    }
+    .gal-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: #fceabb;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5), 0 0 16px rgba(212, 175, 55, 0.35);
+    }
+    .gal-card img {
+      transition: transform 0.7s ease;
+    }
+    .gal-card:hover img {
+      transform: scale(1.08);
+    }
+    .gal-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(46, 3, 8, 0.85) 0%, transparent 55%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px 12px;
+    }
+    /* Full-Screen Preview Mode */
+    #royal-card-frame.is-fullscreen {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100vw;
+      max-width: 100vw;
+      height: 100dvh;
+      border-radius: 0;
+      border: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-rose-100 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <!-- Brand Logo -->
+        <a href="#" onclick="switchTab('guests'); return false;" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 rounded-full bg-rose-50 flex items-center justify-center text-brand-600 group-hover:scale-105 transition">
+            <i class="fa-solid fa-heart text-xl"></i>
+          </div>
+          <span class="text-xl font-bold tracking-tight text-brand-700">My wedding</span>
+        </a>
+        <!-- កម្មវិធី Button -->
+        <button onclick="switchTab('template')" class="hidden sm:inline-flex items-center gap-2 text-sm font-medium text-brand-700 bg-rose-50 hover:bg-rose-100 px-3.5 py-1.5 rounded-full transition">
+          <i class="fa-solid fa-list-check"></i>
+          <span>កម្មវិធី</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openSheetsModal()" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-full transition">
+          <i class="fa-solid fa-table"></i>
+          <span class="hidden sm:inline">Google Sheets</span>
+        </button>
+        <button id="autosave-badge" onclick="openSheetsModal()" class="hidden md:inline-flex items-center gap-1.5 text-xs text-gray-500 hover:text-brand-600 px-2.5 py-1 rounded-full bg-gray-50 transition">
+          <i class="fa-solid fa-cloud-check text-emerald-500"></i>
+          <span>រក្សាទុកស្វ័យប្រវត្តិ</span>
+        </button>
+        <!-- User Avatar -->
+        <div class="flex items-center gap-2 cursor-pointer" onclick="openProfileToast()">
+          <div class="w-10 h-10 rounded-full border-2 border-brand-200 overflow-hidden bg-rose-100 flex items-center justify-center shadow-sm">
+            <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Visal&backgroundColor=ffe4e6" alt="User Avatar" class="w-full h-full object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 overflow-x-auto pb-3 mb-6">
+      <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-tab whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-gray-600 hover:bg-rose-50 transition">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>ផ្ទាំងព័ត៌មាន</span>
+      </button>
+      <button onclick="switchTab('guests')" data-tab="guests" class="nav-tab whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold bg-rose-50 text-brand-700 border-2 border-brand-600 shadow-sm transition">
+        <i class="fa-solid fa-users"></i>
+        <span>បញ្ជីភ្ញៀវ</span>
+      </button>
+      <button onclick="switchTab('expenses')" data-tab="expenses" class="nav-tab whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-gray-600 hover:bg-rose-50 transition">
+        <i class="fa-solid fa-wallet"></i>
+        <span>ចំណាយ</span>
+      </button>
+      <button onclick="switchTab('gifts')" data-tab="gifts" class="nav-tab whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-gray-600 hover:bg-rose-50 transition">
+        <i class="fa-solid fa-gift"></i>
+        <span>ចំណងដៃ</span>
+      </button>
+      <button onclick="switchTab('template')" data-tab="template" class="nav-tab whitespace-nowrap inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold text-gray-600 hover:bg-rose-50 transition">
+        <i class="fa-solid fa-envelope-open-text"></i>
+        <span>គម្រូធៀប</span>
+      </button>
+    </nav>
+
+    <!-- TAB 1: DASHBOARD -->
+    <section id="tab-dashboard" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500 mb-1">ភ្ញៀវសរុប</p>
+          <p id="dash-total-guests" class="text-3xl font-bold text-brand-700">0</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500 mb-1">ភ្ញៀវចូលរួម</p>
+          <p id="dash-confirmed-guests" class="text-3xl font-bold text-emerald-600">0</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500 mb-1">ចំណាយសរុប</p>
+          <p id="dash-total-expenses" class="text-3xl font-bold text-amber-600">$0</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500 mb-1">ចំណងដៃ (USD)</p>
+          <p id="dash-total-gifts" class="text-3xl font-bold text-indigo-600">$0</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-rose-100 shadow-sm space-y-4">
+        <h2 class="text-base font-bold text-gray-800">ស្ថានភាពឆ្លើយតបរបស់ភ្ញៀវ</h2>
+        <div class="space-y-3">
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-emerald-700">ចូលរួម</span>
+              <span id="prog-confirmed-text">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="prog-confirmed-bar" class="h-full bg-emerald-500 rounded-full transition-all" style="width:0%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-gray-600">មិនទាន់ឆ្លើយតប</span>
+              <span id="prog-pending-text">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="prog-pending-bar" class="h-full bg-gray-400 rounded-full transition-all" style="width:0%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span class="text-rose-600">មិនអាចចូលរួម</span>
+              <span id="prog-declined-text">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden">
+              <div id="prog-declined-bar" class="h-full bg-rose-500 rounded-full transition-all" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GUESTS -->
+    <section id="tab-guests" class="tab-panel active space-y-4">
+      <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-lg font-bold text-gray-800">បញ្ជីភ្ញៀវ</h1>
+          <p class="text-xs text-gray-500">ចំនួនភ្ញៀវ៖ <span id="guest-capacity-counter" class="font-bold text-brand-700">0/20</span></p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="increaseGuestCapacity()" class="px-3.5 py-2 text-xs font-bold text-brand-700 bg-rose-50 hover:bg-rose-100 rounded-full transition">
+            <i class="fa-solid fa-plus mr-1"></i>ថែមចំនួន
+          </button>
+          <button onclick="copyGeneralInviteLink()" class="px-3.5 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-full transition">
+            <i class="fa-solid fa-link mr-1"></i>ចម្លងតំណរួម
+          </button>
+          <button onclick="copyAllGuestInviteLinks()" class="px-3.5 py-2 text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-full transition">
+            <i class="fa-solid fa-list-check mr-1"></i>ចម្លង Link ទាំងអស់
+          </button>
+          <button id="btn-delete-selected" onclick="deleteSelectedGuests()" disabled class="px-3.5 py-2 text-xs font-bold text-white bg-rose-500 hover:bg-rose-600 disabled:opacity-40 rounded-full transition">
+            <i class="fa-regular fa-trash-can mr-1"></i>លុបដែលជ្រើស
+          </button>
+          <button onclick="openGuestModal()" class="px-4 py-2 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-full shadow-sm transition">
+            <i class="fa-solid fa-user-plus mr-1"></i>បន្ថែមភ្ញៀវថ្មី
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 border border-rose-100 shadow-sm flex flex-wrap items-center gap-3">
+        <div class="relative flex-1 min-w-[200px]">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+          <input id="guest-search" oninput="renderGuests()" type="text" placeholder="ស្វែងរកឈ្មោះភ្ញៀវ..." class="w-full pl-9 pr-3 py-2 text-sm border border-gray-200 rounded-full focus:outline-none focus:border-brand-500" />
+        </div>
+        <select id="guest-filter-group" onchange="renderGuests()" class="px-3.5 py-2 text-sm border border-gray-200 rounded-full bg-white focus:outline-none focus:border-brand-500">
+          <option value="ALL">គ្រប់ក្រុម</option>
+          <option value="ខាងកូនកំលោះ">ខាងកូនកំលោះ</option>
+          <option value="ខាងកូនក្រមុំ">ខាងកូនក្រមុំ</option>
+          <option value="ភ្ញៀវរួម">ភ្ញៀវរួម</option>
+        </select>
+        <select id="guest-filter-tag" onchange="renderGuests()" class="px-3.5 py-2 text-sm border border-gray-200 rounded-full bg-white focus:outline-none focus:border-brand-500">
+          <option value="ALL">គ្រប់ស្លាក</option>
+          <option value="មិត្តភក្តិវិទ្យាល័យ">មិត្តភក្តិវិទ្យាល័យ</option>
+          <option value="សហការី">សហការី</option>
+          <option value="សាច់ញាតិ">សាច់ញាតិ</option>
+        </select>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-rose-100 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-rose-50/60 text-xs font-bold text-gray-600 uppercase border-b border-rose-100">
+              <tr>
+                <th class="py-3.5 px-4 w-10"><input id="select-all-guests" type="checkbox" onchange="toggleSelectAllGuests(this)" class="rounded border-gray-300 text-brand-600" /></th>
+                <th class="py-3.5 px-3">ឈ្មោះភ្ញៀវ</th>
+                <th class="py-3.5 px-3">ឈ្មោះហៅក្រៅ</th>
+                <th class="py-3.5 px-3">ក្រុម</th>
+                <th class="py-3.5 px-3">ស្លាក</th>
+                <th class="py-3.5 px-3">ស្ថានភាព</th>
+                <th class="py-3.5 px-3">សារជូនពរ</th>
+                <th class="py-3.5 px-3">កំណត់ចំណាំ</th>
+                <th class="py-3.5 px-4 text-right">សកម្មភាព</th>
+              </tr>
+            </thead>
+            <tbody id="guest-table-body" class="divide-y divide-rose-50"></tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 bg-rose-50/30 border-t border-rose-100 flex flex-wrap items-center justify-between gap-3 text-xs text-gray-600">
+          <div>សរុប <span id="guest-total-count" class="font-bold text-gray-800">0</span> នាក់</div>
+          <div class="flex items-center gap-2">
+            <select id="guest-per-page" onchange="changeGuestPerPage()" class="px-2 py-1 border border-gray-200 rounded-lg bg-white">
+              <option value="10">10 / ទំព័រ</option>
+              <option value="20">20 / ទំព័រ</option>
+              <option value="50">50 / ទំព័រ</option>
+            </select>
+            <button onclick="setGuestPage(1)" class="px-2 py-1 rounded border border-gray-200 bg-white hover:bg-rose-50">&laquo;</button>
+            <button onclick="prevGuestPage()" class="px-2 py-1 rounded border border-gray-200 bg-white hover:bg-rose-50">&lsaquo;</button>
+            <span id="guest-page-info" class="px-2 font-bold">ទំព័រ 1 នៃ 1</span>
+            <button onclick="nextGuestPage()" class="px-2 py-1 rounded border border-gray-200 bg-white hover:bg-rose-50">&rsaquo;</button>
+            <button onclick="lastGuestPage()" class="px-2 py-1 rounded border border-gray-200 bg-white hover:bg-rose-50">&raquo;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXPENSES -->
+    <section id="tab-expenses" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">ចំណាយសរុប</p>
+          <p id="exp-summary-total" class="text-2xl font-bold text-gray-800 mt-1">$0</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">បានបង់រួច</p>
+          <p id="exp-summary-paid" class="text-2xl font-bold text-emerald-600 mt-1">$0</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">មិនទាន់បង់</p>
+          <p id="exp-summary-unpaid" class="text-2xl font-bold text-rose-600 mt-1">$0</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-4 border border-rose-100 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <select id="exp-filter-cat" onchange="renderExpenses()" class="px-3.5 py-2 text-sm border border-gray-200 rounded-full bg-white focus:outline-none focus:border-brand-500">
+          <option value="ALL">គ្រប់ប្រភេទ</option>
+          <option value="ទីតាំង & ម្ហូប">ទីតាំង & ម្ហូប</option>
+          <option value="សំលៀកបំពាក់">សំលៀកបំពាក់</option>
+          <option value="តុបតែង & ផ្កា">តុបតែង & ផ្កា</option>
+          <option value="ថតរូប & វីដេអូ">ថតរូប & វីដេអូ</option>
+          <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+        </select>
+        <button onclick="openExpenseModal()" class="px-4 py-2 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-full shadow-sm transition">
+          <i class="fa-solid fa-plus mr-1"></i>បន្ថែមចំណាយថ្មី
+        </button>
+      </div>
+      <div class="bg-white rounded-3xl border border-rose-100 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-rose-50/60 text-xs font-bold text-gray-600 border-b border-rose-100">
+              <tr>
+                <th class="py-3 px-4">បរិយាយ</th>
+                <th class="py-3 px-3">ប្រភេទ</th>
+                <th class="py-3 px-3">ទឹកប្រាក់</th>
+                <th class="py-3 px-3">ស្ថានភាព</th>
+                <th class="py-3 px-4 text-right">លុប</th>
+              </tr>
+            </thead>
+            <tbody id="expense-table-body" class="divide-y divide-rose-50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GIFTS -->
+    <section id="tab-gifts" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">ចំណងដៃសរុប (USD)</p>
+          <p id="gift-total-usd" class="text-2xl font-bold text-brand-700 mt-1">$0</p>
+        </div>
+        <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm">
+          <p class="text-xs font-bold text-gray-500">ចំណងដៃសរុប (KHR)</p>
+          <p id="gift-total-khr" class="text-2xl font-bold text-emerald-600 mt-1">0 ៛</p>
+        </div>
+      </div>
+      <div class="bg-white rounded-3xl p-4 border border-rose-100 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <input id="gift-search" oninput="renderGifts()" type="text" placeholder="ស្វែងរកឈ្មោះភ្ញៀវ..." class="flex-1 min-w-[200px] px-4 py-2 text-sm border border-gray-200 rounded-full focus:outline-none focus:border-brand-500" />
+        <button onclick="openGiftModal()" class="px-4 py-2 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-full shadow-sm transition">
+          <i class="fa-solid fa-plus mr-1"></i>កត់ត្រាចំណងដៃ
+        </button>
+      </div>
+      <div class="bg-white rounded-3xl border border-rose-100 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-rose-50/60 text-xs font-bold text-gray-600 border-b border-rose-100">
+              <tr>
+                <th class="py-3 px-4">ឈ្មោះភ្ញៀវ</th>
+                <th class="py-3 px-3">ចំនួនទឹកប្រាក់</th>
+                <th class="py-3 px-3">វិធីសាស្ត្រ</th>
+                <th class="py-3 px-3">កំណត់ចំណាំ</th>
+                <th class="py-3 px-4 text-right">លុប</th>
+              </tr>
+            </thead>
+            <tbody id="gift-table-body" class="divide-y divide-rose-50"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: TEMPLATE EDITOR & LIVE PREVIEW -->
+    <section id="tab-template" class="tab-panel hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Column: Editor Controls -->
+        <div class="lg:col-span-6 xl:col-span-7 bg-white rounded-3xl p-6 border border-rose-100 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-rose-100 pb-4">
+            <div>
+              <h2 class="text-base font-bold text-gray-800">កែប្រែគម្រូធៀប</h2>
+              <p class="text-xs text-gray-500">កែប្រែព័ត៌មាន រូបភាព និងក្បាច់ដោយខ្លួនឯង</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="toggleFullscreenPreview()" class="px-3.5 py-2 text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-full border border-amber-200 transition">
+                <i class="fa-solid fa-expand mr-1"></i>ពេញអេក្រង់
+              </button>
+              <button type="button" onclick="resetEnvelopeCover()" class="px-3.5 py-2 text-xs font-bold text-brand-700 bg-rose-50 hover:bg-rose-100 rounded-full transition">
+                <i class="fa-solid fa-rotate-left mr-1"></i>មើលគម្របបើកធៀប
+              </button>
+              <button type="button" onclick="exportStandaloneWeddingCard()" class="px-3.5 py-2 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-full shadow-sm transition">
+                <i class="fa-solid fa-download mr-1"></i>ទាញយក HTML
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">អក្សរកាត់លើគម្របធៀប</label>
+              <input id="tpl-monogram" oninput="updateTemplatePreview()" type="text" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">ជ្រើសរើសភ្ញៀវពីបញ្ជី</label>
+              <select id="tpl-cover-guest-select" onchange="selectCoverGuestFromList(this.value)" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white"></select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-gray-600 mb-1">ឈ្មោះភ្ញៀវលើគម្រប</label>
+              <input id="tpl-cover-guest" oninput="updateTemplatePreview()" type="text" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">ឈ្មោះកូនកំលោះ</label>
+              <input id="tpl-groom" oninput="updateTemplatePreview()" type="text" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">ឈ្មោះកូនក្រមុំ</label>
+              <input id="tpl-bride" oninput="updateTemplatePreview()" type="text" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">ឪពុកម្ដាយកូនកំលោះ</label>
+              <textarea id="tpl-groom-parents" oninput="updateTemplatePreview()" rows="2" class="w-full px-3 py-2 text-xs border border-gray-200 rounded-xl"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">ឪពុកម្ដាយកូនក្រមុំ</label>
+              <textarea id="tpl-bride-parents" oninput="updateTemplatePreview()" rows="2" class="w-full px-3 py-2 text-xs border border-gray-200 rounded-xl"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">ថ្ងៃខែឆ្នាំរៀបការ (Countdown)</label>
+              <input id="tpl-date" oninput="updateTemplatePreview()" type="datetime-local" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">ថ្ងៃខែឆ្នាំ (អក្សរខ្មែរ)</label>
+              <input id="tpl-date-text" oninput="updateTemplatePreview()" type="text" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-gray-600 mb-1">ទីតាំងកម្មវិធី</label>
+              <input id="tpl-venue" oninput="updateTemplatePreview()" type="text" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-gray-600 mb-1">តំណភ្ជាប់ Google Maps</label>
+              <input id="tpl-map" oninput="updateTemplatePreview()" type="url" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl" />
+            </div>
+          </div>
+
+          <!-- Images Section -->
+          <div class="space-y-3 border-t border-rose-100 pt-4">
+            <h3 class="text-sm font-bold text-gray-800">រូបភាព &amp; KHQR</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">រូបភាពគូស្នេហ៍ (Couple Photo)</label>
+                <div class="flex gap-1.5">
+                  <input id="tpl-photo" oninput="updateTemplatePreview()" type="text" placeholder="URL រូបភាព..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+                  <label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer hover:bg-rose-100">
+                    Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'photo')" />
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">ក្បាច់ខ្មែរលើគម្រប (SVG/PNG)</label>
+                <div class="flex gap-1.5">
+                  <input id="tpl-kbach-url" oninput="updateTemplatePreview()" type="text" placeholder="URL..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+                  <label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer hover:bg-rose-100">
+                    Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'kbach')" />
+                  </label>
+                  <button type="button" onclick="resetCustomKbach()" class="px-2 py-1.5 text-xs bg-gray-100 rounded-xl hover:bg-gray-200" title="ដើម"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-gray-600 mb-1">ផ្ទៃក្បាច់គម្របបើកធៀប (Cover Pattern Only)</label>
+                <div class="flex gap-1.5">
+                  <input id="tpl-bg-pattern" oninput="updateTemplatePreview()" type="text" placeholder="URL រូបក្បាច់សម្រាប់តែគម្របធៀប..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+                  <label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer hover:bg-rose-100">
+                    Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'bgPattern')" />
+                  </label>
+                  <button type="button" onclick="resetBgPattern()" class="px-2 py-1.5 text-xs bg-gray-100 rounded-xl hover:bg-gray-200" title="លុបផ្ទៃក្បាច់គម្រប"><i class="fa-solid fa-rotate-left"></i></button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">រូបកូនប្រុស (Groom Photo)</label>
+                <div class="flex gap-1.5">
+                  <input id="tpl-groom-photo" oninput="updateTemplatePreview()" type="text" placeholder="URL..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+                  <label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer hover:bg-rose-100">
+                    Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'groomPhoto')" />
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">រូបកូនស្រី (Bride Photo)</label>
+                <div class="flex gap-1.5">
+                  <input id="tpl-bride-photo" oninput="updateTemplatePreview()" type="text" placeholder="URL..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+                  <label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer hover:bg-rose-100">
+                    Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'bridePhoto')" />
+                  </label>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">ព័ត៌មានធនាគារ (ABA/KHQR)</label>
+                <input id="tpl-bank" oninput="updateTemplatePreview()" type="text" class="w-full px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold text-gray-600 mb-1">ចម្រៀងអមធៀប (YouTube Link)</label>
+                <input id="tpl-music-url" oninput="updateTemplatePreview()" type="url" placeholder="https://youtu.be/..." class="w-full px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-600 mb-1">រូបភាព KHQR</label>
+                <div class="flex gap-1.5">
+                  <input id="tpl-qr" oninput="updateTemplatePreview()" type="text" placeholder="URL..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+                  <label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer hover:bg-rose-100">
+                    Upload<input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event,'qr')" />
+                  </label>
+                  <button type="button" onclick="cropCurrentQr()" class="px-2.5 py-1.5 text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 rounded-xl hover:bg-amber-100 whitespace-nowrap" title="កាត់យកតែកាត KHQR">
+                    <i class="fa-solid fa-crop-simple mr-1"></i>Crop QR
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Intro Slideshow Photos -->
+          <div class="space-y-2 border-t border-rose-100 pt-4">
+            <h3 class="text-sm font-bold text-gray-800">រូបថតលោត ៤ សន្លឹកមុនចូលដល់ធៀប</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex gap-1.5"><input id="tpl-intro-1" oninput="updateTemplatePreview()" type="text" placeholder="រូបទី 1..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleIntroPhotoUpload(event,0)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-intro-2" oninput="updateTemplatePreview()" type="text" placeholder="រូបទី 2..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleIntroPhotoUpload(event,1)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-intro-3" oninput="updateTemplatePreview()" type="text" placeholder="រូបទី 3..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleIntroPhotoUpload(event,2)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-intro-4" oninput="updateTemplatePreview()" type="text" placeholder="រូបទី 4..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleIntroPhotoUpload(event,3)" /></label></div>
+            </div>
+          </div>
+
+          <!-- 8 Gallery Photos -->
+          <div class="space-y-2 border-t border-rose-100 pt-4">
+            <h3 class="text-sm font-bold text-gray-800">កម្រងរូបភាព (Gallery ៨ សន្លឹក)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex gap-1.5"><input id="tpl-gal-1" oninput="updateTemplatePreview()" type="text" placeholder="Gallery 1..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleGalleryPhotoUpload(event,0)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-gal-2" oninput="updateTemplatePreview()" type="text" placeholder="Gallery 2..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleGalleryPhotoUpload(event,1)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-gal-3" oninput="updateTemplatePreview()" type="text" placeholder="Gallery 3..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleGalleryPhotoUpload(event,2)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-gal-4" oninput="updateTemplatePreview()" type="text" placeholder="Gallery 4..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleGalleryPhotoUpload(event,3)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-gal-5" oninput="updateTemplatePreview()" type="text" placeholder="Gallery 5..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleGalleryPhotoUpload(event,4)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-gal-6" oninput="updateTemplatePreview()" type="text" placeholder="Gallery 6..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleGalleryPhotoUpload(event,5)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-gal-7" oninput="updateTemplatePreview()" type="text" placeholder="Gallery 7..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleGalleryPhotoUpload(event,6)" /></label></div>
+              <div class="flex gap-1.5"><input id="tpl-gal-8" oninput="updateTemplatePreview()" type="text" placeholder="Gallery 8..." class="flex-1 px-3 py-1.5 text-xs border border-gray-200 rounded-xl" /><label class="px-2.5 py-1.5 text-xs font-bold bg-rose-50 text-brand-700 rounded-xl cursor-pointer">Upload<input type="file" accept="image/*" class="hidden" onchange="handleGalleryPhotoUpload(event,7)" /></label></div>
+            </div>
+          </div>
+
+          <!-- Schedule Editor -->
+          <div class="space-y-3 border-t border-rose-100 pt-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-gray-800">របៀបវារៈកម្មវិធី (២ ថ្ងៃ)</h3>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="addScheduleItem(1)" class="text-xs font-bold text-brand-700 bg-rose-50 hover:bg-rose-100 px-3 py-1 rounded-full">+ ថ្ងៃទី ១</button>
+                <button type="button" onclick="addScheduleItem(2)" class="text-xs font-bold text-amber-800 bg-amber-50 hover:bg-amber-100 px-3 py-1 rounded-full">+ ថ្ងៃទី ២</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="tpl-schedule-day1" oninput="updateTemplatePreview()" type="text" placeholder="ចំណងជើង ថ្ងៃទី ១..." class="px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+              <input id="tpl-schedule-day2" oninput="updateTemplatePreview()" type="text" placeholder="ចំណងជើង ថ្ងៃទី ២..." class="px-3 py-1.5 text-xs border border-gray-200 rounded-xl" />
+            </div>
+            <div id="tpl-schedule-editor" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Live Mobile Preview (Deep Crimson & Royal Gold) -->
+        <div class="lg:col-span-6 xl:col-span-5 flex justify-center">
+          <div id="royal-card-frame" class="relative w-full max-w-[390px] h-[720px] rounded-[2.6rem] border-[8px] border-gray-900 shadow-2xl overflow-hidden royal-card-bg">
+            <!-- Exit Full-Screen Button (Only visible in Full-Screen Mode) -->
+            <button id="btn-exit-fullscreen" type="button" onclick="toggleFullscreenPreview()" class="hidden fixed top-4 right-4 z-[70] bg-black/50 hover:bg-black/75 text-[#fceabb] border border-[#e5c17b]/60 px-3.5 py-1.5 rounded-full text-xs font-bold backdrop-blur-md shadow-lg transition">
+              <i class="fa-solid fa-compress mr-1"></i>បិទពេញអេក្រង់
+            </button>
+            <!-- Background Music Toggle Button (Compact Circle, Auto-Hide) -->
+            <div id="music-toggle-wrap" class="absolute bottom-4 right-4 z-[65] pointer-events-none transition-all duration-500 opacity-0 translate-y-3">
+              <button id="btn-music-toggle" type="button" onclick="toggleWeddingMusic()" title="បើក / បិទ ចម្រៀង" class="pointer-events-none w-9 h-9 rounded-full bg-[#ff1f4b] hover:brightness-110 text-white border border-white/35 flex items-center justify-center shadow-[0_0_14px_rgba(255,31,75,0.65)] transition">
+                <i id="music-toggle-icon" class="fa-solid fa-volume-xmark text-xs"></i>
+              </button>
+            </div>
+            <!-- Hidden YouTube Audio Player -->
+            <div class="absolute w-px h-px opacity-0 pointer-events-none overflow-hidden" aria-hidden="true">
+              <div id="yt-music-player"></div>
+            </div>
+            <!-- Floating FX Layer (Sparkles & Petals) -->
+            <div id="fx-layer" class="absolute inset-0 overflow-hidden pointer-events-none z-10"></div>
+
+            <!-- 1. ENVELOPE COVER OVERLAY -->
+            <div id="envelope-cover" class="envelope-overlay absolute inset-0 z-30 flex flex-col items-center justify-between pt-8 pb-7 px-5 text-center">
+              <!-- Top Title -->
+              <div class="w-full px-1 cover-anim cover-delay-1">
+                <h2 class="font-moul text-2xl leading-relaxed py-1 gold-text drop-shadow-[0_3px_10px_rgba(0,0,0,0.6)]">សិរីមង្គលអាពាហ៍ពិពាហ៍</h2>
+              </div>
+
+              <!-- Center Couple Photo in Ornate Scalloped Gold Frame -->
+              <div class="flex flex-col items-center justify-center my-auto w-full">
+                <div class="relative flex items-center justify-center my-2">
+                  <!-- Top Decorative Gold Ribbon Bow (SVG) -->
+                  <svg class="w-32 h-14 absolute -top-6 left-1/2 -translate-x-1/2 z-10 drop-shadow-[0_3px_8px_rgba(0,0,0,0.45)]" viewBox="0 0 120 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 22 C45 6, 22 6, 26 22 C29 33, 50 28, 60 24 Z" fill="url(#bowGold)" stroke="#fceabb" stroke-width="1"/>
+                    <path d="M60 22 C75 6, 98 6, 94 22 C91 33, 70 28, 60 24 Z" fill="url(#bowGold)" stroke="#fceabb" stroke-width="1"/>
+                    <path d="M56 24 C45 34, 30 40, 20 46" stroke="#e5c17b" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M64 24 C75 34, 90 40, 100 46" stroke="#e5c17b" stroke-width="3.2" stroke-linecap="round"/>
+                    <circle cx="60" cy="23" r="5" fill="#fceabb" stroke="#9e6e24" stroke-width="1.2"/>
+                    <defs>
+                      <linearGradient id="bowGold" x1="20" y1="6" x2="100" y2="30" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#f9e7b2"/>
+                        <stop offset="50%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#f3d991"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+
+                  <!-- Scalloped / Oval Frame -->
+                  <div class="w-56 h-72 p-1.5 rounded-[46%_46%_46%_46%/38%_38%_38%_38%] border-2 border-[#e5c17b] shadow-[0_12px_30px_rgba(0,0,0,0.55),0_0_20px_rgba(212,175,55,0.3)] bg-gradient-to-b from-[#6e0f1a] to-[#3d060c] relative overflow-hidden">
+                    <img id="cover-couple-photo" src="https://placehold.co/360x480/5c0913/e5c17b?text=Couple+Portrait" alt="Couple Cover" class="w-full h-full object-cover object-[50%_30%] rounded-[44%_44%_44%_44%/36%_36%_36%_36%] border border-[#fceabb]/50" />
+                  </div>
+
+                  <!-- Bottom Small Heart Accent -->
+                  <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-[#5c0509] border border-[#e5c17b] flex items-center justify-center shadow">
+                    <i class="fa-solid fa-heart text-xs text-[#f9a8d4]"></i>
+                  </div>
+                </div>
+
+                <!-- Optional Custom Kbach (kept hidden unless uploaded) -->
+                <img id="cover-kbach-custom" src="" alt="Kbach" class="hidden w-16 h-16 object-contain mt-2 opacity-90" />
+
+                <p class="font-moul text-base gold-text mt-6 cover-anim cover-delay-2">សូមគោរពអញ្ជើញ</p>
+
+                <!-- Ornate Gold Divider -->
+                <div class="w-full max-w-[280px] flex items-center gap-2 my-2.5 cover-anim cover-delay-2">
+                  <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#e5c17b]"></span>
+                  <i class="fa-solid fa-diamond text-[8px] text-[#fceabb]"></i>
+                  <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#e5c17b]"></span>
+                </div>
+
+                <!-- Khmer Ornate Frame for Guest Name -->
+                <div class="relative w-full max-w-[310px] mx-auto my-1.5 px-6 py-3 rounded-xl border border-[#e5c17b]/75 bg-gradient-to-b from-[#4a050b]/85 via-[#380308]/90 to-[#2b0205]/90 shadow-[0_8px_24px_rgba(0,0,0,0.5),inset_0_0_14px_rgba(212,175,55,0.18)] cover-anim cover-delay-3">
+                  <div class="absolute inset-1 border border-[#fceabb]/35 rounded-lg pointer-events-none"></div>
+                  <!-- 4 Khmer Corner Flourishes (ក្បាច់កាច់ជ្រុងខ្មែរ) -->
+                  <svg class="w-6 h-6 absolute -top-1.5 -left-1.5 text-[#f3d991] drop-shadow pointer-events-none" viewBox="0 0 32 32" fill="none">
+                    <path d="M3 28 C3 14, 4 5, 16 4 C22 3.5, 26 5, 28 3 M8 22 C8 12, 10 9, 20 9 M6 13 C10 13, 13 10, 13 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="5" cy="5" r="2.2" fill="#fff5cc"/>
+                  </svg>
+                  <svg class="w-6 h-6 absolute -top-1.5 -right-1.5 text-[#f3d991] drop-shadow pointer-events-none -scale-x-100" viewBox="0 0 32 32" fill="none">
+                    <path d="M3 28 C3 14, 4 5, 16 4 C22 3.5, 26 5, 28 3 M8 22 C8 12, 10 9, 20 9 M6 13 C10 13, 13 10, 13 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="5" cy="5" r="2.2" fill="#fff5cc"/>
+                  </svg>
+                  <svg class="w-6 h-6 absolute -bottom-1.5 -left-1.5 text-[#f3d991] drop-shadow pointer-events-none -scale-y-100" viewBox="0 0 32 32" fill="none">
+                    <path d="M3 28 C3 14, 4 5, 16 4 C22 3.5, 26 5, 28 3 M8 22 C8 12, 10 9, 20 9 M6 13 C10 13, 13 10, 13 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="5" cy="5" r="2.2" fill="#fff5cc"/>
+                  </svg>
+                  <svg class="w-6 h-6 absolute -bottom-1.5 -right-1.5 text-[#f3d991] drop-shadow pointer-events-none -scale-x-100 -scale-y-100" viewBox="0 0 32 32" fill="none">
+                    <path d="M3 28 C3 14, 4 5, 16 4 C22 3.5, 26 5, 28 3 M8 22 C8 12, 10 9, 20 9 M6 13 C10 13, 13 10, 13 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="5" cy="5" r="2.2" fill="#fff5cc"/>
+                  </svg>
+                  <!-- Top & Bottom Center Kbach Crest -->
+                  <svg class="w-10 h-3 absolute -top-1.5 left-1/2 -translate-x-1/2 text-[#fceabb] pointer-events-none" viewBox="0 0 48 14" fill="currentColor">
+                    <path d="M24 0 L29 6 L24 12 L19 6 Z M4 7 C11 7, 15 3, 18 6 C15 9, 11 7, 4 7 Z M44 7 C37 7, 33 3, 30 6 C33 9, 37 7, 44 7 Z"/>
+                  </svg>
+                  <svg class="w-10 h-3 absolute -bottom-1.5 left-1/2 -translate-x-1/2 text-[#fceabb] pointer-events-none" viewBox="0 0 48 14" fill="currentColor">
+                    <path d="M24 2 L29 8 L24 14 L19 8 Z M4 7 C11 7, 15 11, 18 8 C15 5, 11 7, 4 7 Z M44 7 C37 7, 33 11, 30 8 C33 5, 37 7, 44 7 Z"/>
+                  </svg>
+                  <p id="cover-guest-name" class="font-moul text-[12px] gold-text drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] leading-relaxed">លោក សុខ រតនៈវិសាល និងភរិយា</p>
+                </div>
+                <p id="cover-date-text" class="text-sm sm:text-base font-bold text-[#fceabb] drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] mt-5 tracking-wide cover-anim cover-delay-4">ថ្ងៃអាទិត្យ ទី ១៤ ខែ កុម្ភៈ ឆ្នាំ ២០២៧</p>
+              </div>
+
+              <!-- Open Button -->
+              <div class="w-full flex flex-col items-center gap-2 cover-anim cover-delay-5">
+                <button type="button" onclick="openEnvelopeCover()" class="gold-btn font-moul text-xs px-8 py-3 rounded-full tracking-wide transition">
+                  សូមចុចដើម្បីបើកសំបុត្រ
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. PRE-INVITATION 4-PHOTO CINEMATIC INTRO SLIDESHOW -->
+            <div id="intro-slideshow" class="intro-slideshow absolute inset-0 z-20 flex flex-col justify-between p-4">
+              <div id="intro-slides-wrap" class="absolute inset-0 overflow-hidden"></div>
+              <div class="absolute inset-0 bg-gradient-to-b from-[#2e0308]/60 via-transparent to-[#2e0308]/85 pointer-events-none"></div>
+
+              <!-- Top Story Progress Bars & Skip -->
+              <div class="relative z-10 flex flex-col gap-2">
+                <div id="intro-progress-bars" class="flex gap-1.5 w-full"></div>
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] text-[#fceabb]/90 font-bold tracking-wider uppercase">Our Story</span>
+                  <button type="button" onclick="skipIntroSlideshow()" class="text-[11px] font-bold bg-black/40 hover:bg-black/60 text-[#fceabb] border border-[#e5c17b]/50 px-3 py-1 rounded-full backdrop-blur">
+                    រំលង <i class="fa-solid fa-forward-step ml-1 text-[10px]"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bottom Animated Caption -->
+              <div id="intro-caption-box" class="relative z-10 text-center pb-6">
+                <p id="intro-slide-label" class="text-[11px] uppercase tracking-widest text-[#e5c17b] font-bold mb-1">First Meet</p>
+                <h3 id="intro-couple-caption" class="font-moul text-lg gold-text">សុខ វិសាល &amp; ហេង ស្រីនាង</h3>
+              </div>
+            </div>
+
+            <!-- 3. MAIN SCROLLABLE INVITATION CONTENT -->
+            <div id="royal-scroll-container" class="royal-scroll relative z-10 h-full overflow-y-auto pb-24">
+              <!-- HERO SECTION ) -->
+              <section id="sec-home" class="relative flex flex-col items-center text-center pt-5 pb-8 px-4">
+                <div class="font-moul text-sm sm:text-base gold-text tracking-wide mb-3 py-0.5" id="prev-hero-monogram">សិរីមង្គលអាពាហ៍ពិពាហ៍</div>
+                <div class="relative w-[310px] h-[295px] mx-auto mb-3 drop-shadow-[0_12px_28px_rgba(0,0,0,0.65)]">
+                  <svg class="w-0 h-0 absolute" aria-hidden="true">
+                    <defs>
+                      <clipPath id="heroHeartClip" clipPathUnits="objectBoundingBox">
+                        <path d="M 0.5,0.94 C 0.25,0.78 0.02,0.56 0.02,0.31 C 0.02,0.14 0.15,0.03 0.30,0.03 C 0.40,0.03 0.47,0.09 0.50,0.17 C 0.53,0.09 0.60,0.03 0.70,0.03 C 0.85,0.03 0.98,0.14 0.98,0.31 C 0.98,0.56 0.75,0.78 0.5,0.94 Z" />
+                      </clipPath>
+                    </defs>
+                  </svg>
+                  <div class="w-full h-full relative" style="clip-path: url(#heroHeartClip); -webkit-clip-path: url(#heroHeartClip);">
+                    <img id="prev-photo" src="https://placehold.co/360x480/5c0913/e5c17b?text=Couple+Portrait" alt="Couple Portrait" class="w-full h-full object-cover object-[50%_38%] hero-photo-zoom" />
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#4d0811]/15 via-transparent to-[#4d0811]/55"></div>
+                  </div>
+                  <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="heroHeartGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fff5cc"/>
+                        <stop offset="50%" stop-color="#d4af37"/>
+                        <stop offset="100%" stop-color="#f3d991"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M 50,94 C 25,78 2,56 2,31 C 2,14 15,3 30,3 C 40,3 47,9 50,17 C 53,9 60,3 70,3 C 85,3 98,14 98,31 C 98,56 75,78 50,94 Z" fill="none" stroke="url(#heroHeartGold)" stroke-width="1.6" />
+                  </svg>
+                </div>
+                <div class="font-moul text-base sm:text-lg gold-text leading-snug mb-2">
+                  <span id="prev-groom-top">សុខ វិសាល</span> &amp; <span id="prev-bride-top">ហេង ស្រីនាង</span>
+                </div>
+                <p class="font-script text-4xl gold-text float-soft -mt-1"></p>
+                <div class="flex items-center gap-2 w-40 my-1.5">
+                  <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#e5c17b]"></span>
+                  <i class="fa-solid fa-diamond text-[8px] text-[#e5c17b]"></i>
+                  <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#e5c17b]"></span>
+                </div>
+                <p id="prev-date-dots" class="text-xs tracking-[0.25em] text-[#fceabb] font-bold">14 • 02 • 2027</p>
+              </section>
+
+              <!-- INVITATION MESSAGE & STAGGERED OVAL PORTRAITS -->
+              <section class="reveal-section px-5 py-6 text-center">
+                <h3 class="font-moul text-base gold-text mb-4">សិរីមង្គលអាពាហ៍ពិពាហ៍</h3>
+                <div class="grid grid-cols-2 gap-3 text-[11px] font-bold text-[#fceabb] mb-5 whitespace-pre-line leading-relaxed">
+                  <div id="prev-groom-parents">លោក សុខ ចាន់ដា\nអ្នកស្រី កែវ ម៉ាលី</div>
+                  <div id="prev-bride-parents">លោក ហេង វុទ្ធី\nអ្នកស្រី លឹម សុភា</div>
+                </div>
+                <p class="font-moul text-xs gold-text mb-2">យើងខ្ញុំមានកិត្តិយសសូមគោរពអញ្ជើញ</p>
+                <p class="text-[11px] text-[#f6e3b4]/85 leading-relaxed mb-6">
+                  ឯកឧត្តម លោកឧកញ៉ា អ្នកឧកញ៉ា ឧកញ៉ា លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា អញ្ជើញចូលរួមជាអធិបតី និងជាភ្ញៀវកិត្តិយស ដើម្បីប្រសិទ្ធិពរជ័យសិរីសួស្តី ជ័យមង្គល ក្នុងពិធីអាពាហ៍ពិពាហ៍ របស់គូស្វាមីភរិយាថ្មី។
+                </p>
+
+                <!-- Staggered Oval Gold Portrait Frames -->
+                <div class="grid grid-cols-2 gap-3 items-start my-4">
+                  <div class="flex flex-col items-center">
+                    <div class="w-32 h-44 rounded-[50%] p-1.5 border-2 border-[#e5c17b] shadow-[0_8px_28px_rgba(0,0,0,0.5),0_0_18px_rgba(212,175,55,0.28)] overflow-hidden bg-gradient-to-b from-[#6e0f1a] to-[#3d060c]">
+                      <img id="prev-gal-1" src="https://placehold.co/240x320/5c0913/e5c17b?text=Groom" alt="Groom" class="w-full h-full object-cover object-[50%_22%] rounded-[50%] border border-[#fceabb]/40" />
+                    </div>
+                    <p class="text-[10px] text-[#e5c17b] mt-2 tracking-wide">កូនប្រុសនាម</p>
+                    <p id="prev-groom" class="font-moul text-xs gold-text mt-0.5">សុខ វិសាល</p>
+                  </div>
+                  <div class="flex flex-col items-center mt-8">
+                    <p class="text-[10px] text-[#e5c17b] mb-0.5 tracking-wide">កូនស្រីនាម</p>
+                    <p id="prev-bride" class="font-moul text-xs gold-text mb-2">ហេង ស្រីនាង</p>
+                    <div class="w-32 h-44 rounded-[50%] p-1.5 border-2 border-[#e5c17b] shadow-[0_8px_28px_rgba(0,0,0,0.5),0_0_18px_rgba(212,175,55,0.28)] overflow-hidden bg-gradient-to-b from-[#6e0f1a] to-[#3d060c]">
+                      <img id="prev-bride-img" src="https://placehold.co/240x320/5c0913/e5c17b?text=Bride" alt="Bride" class="w-full h-full object-cover object-[50%_22%] rounded-[50%] border border-[#fceabb]/40" />
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- COUNTDOWN & VENUE -->
+              <section id="sec-date" class="reveal-section px-5 py-6 text-center">
+                <p id="prev-date-text" class="font-moul text-xs gold-text mb-1">ថ្ងៃអាទិត្យ ទី ១៤ ខែ កុម្ភៈ ឆ្នាំ ២០២៧</p>
+                <p id="prev-venue" class="text-[11px] text-[#f6e3b4]/90 mb-4">មជ្ឈមណ្ឌលកោះពេជ្រ (អគារ A)</p>
+
+                <div class="grid grid-cols-4 gap-2 max-w-[290px] mx-auto mb-5">
+                  <div class="rounded-xl border border-[#e5c17b]/55 bg-gradient-to-b from-[#5c0913]/85 to-[#2e0308]/90 py-2.5 shadow-md">
+                    <div id="cd-days" class="font-moul text-base gold-text">00</div>
+                    <div class="text-[9px] text-[#fceabb]/85 mt-0.5">ថ្ងៃ</div>
+                  </div>
+                  <div class="rounded-xl border border-[#e5c17b]/55 bg-gradient-to-b from-[#5c0913]/85 to-[#2e0308]/90 py-2.5 shadow-md">
+                    <div id="cd-hours" class="font-moul text-base gold-text">00</div>
+                    <div class="text-[9px] text-[#fceabb]/85 mt-0.5">ម៉ោង</div>
+                  </div>
+                  <div class="rounded-xl border border-[#e5c17b]/55 bg-gradient-to-b from-[#5c0913]/85 to-[#2e0308]/90 py-2.5 shadow-md">
+                    <div id="cd-mins" class="font-moul text-base gold-text">00</div>
+                    <div class="text-[9px] text-[#fceabb]/85 mt-0.5">នាទី</div>
+                  </div>
+                  <div class="rounded-xl border border-[#e5c17b]/55 bg-gradient-to-b from-[#5c0913]/85 to-[#2e0308]/90 py-2.5 shadow-md">
+                    <div id="cd-secs" class="font-moul text-base gold-text">00</div>
+                    <div class="text-[9px] text-[#fceabb]/85 mt-0.5">វិនាទី</div>
+                  </div>
+                </div>
+
+                <a id="prev-map" href="https://maps.google.com/?q=Koh+Pich+Phnom+Penh" target="_blank" class="gold-btn inline-flex items-center gap-2 text-xs font-bold px-5 py-2 rounded-full">
+                  <i class="fa-solid fa-location-dot"></i> បើកមើលផែនទី Google Maps
+                </a>
+              </section>
+
+              <!-- PROGRAM TIMELINE -->
+              <section id="sec-schedule" class="reveal-section px-5 py-6">
+                <h3 class="font-moul text-sm gold-text text-center mb-5">របៀបវារៈកម្មវិធី</h3>
+                <div id="prev-schedule-list" class="max-w-[320px] mx-auto text-[11px] space-y-6"></div>
+              </section>
+
+              <!-- GALLERY (8-PHOTO EDITORIAL COLLAGE + LIGHTBOX) -->
+              <section id="sec-gallery" class="reveal-section px-5 py-6">
+                <h3 class="font-moul text-sm gold-text text-center mb-1.5">កម្រងរូបភាព</h3>
+                <p class="text-[10px] text-[#e5c17b]/75 text-center mb-4 tracking-wider">OUR PRECIOUS MOMENTS</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <!-- Block 1: Tall Left + 2 Stacked Right -->
+                  <div class="gal-card row-span-2 h-56 border border-[#e5c17b]/35 shadow-lg" onclick="openGalleryLightbox(0)">
+                    <img id="gal-img-0" src="https://placehold.co/320x520/5c0913/e5c17b?text=Moment+1" class="w-full h-full object-cover object-[50%_28%]" alt="Moment 1" />
+                    <div class="gal-card-overlay">
+                      <span class="text-[10px] font-bold text-[#fceabb]">ស្នេហ៍ដំបូង</span>
+                      <i class="fa-solid fa-expand text-[10px] text-[#e5c17b]"></i>
+                    </div>
+                  </div>
+                  <div class="gal-card h-[107px] border border-[#e5c17b]/35 shadow-lg" onclick="openGalleryLightbox(1)">
+                    <img id="gal-img-1" src="https://placehold.co/300x260/4d0811/e5c17b?text=Moment+2" class="w-full h-full object-cover object-[50%_32%]" alt="Moment 2" />
+                    <div class="gal-card-overlay">
+                      <span class="text-[10px] font-bold text-[#fceabb]">អនុស្សាវរីយ៍</span>
+                    </div>
+                  </div>
+                  <div class="gal-card h-[107px] border border-[#e5c17b]/35 shadow-lg" onclick="openGalleryLightbox(2)">
+                    <img id="gal-img-2" src="https://placehold.co/300x260/6e0f1a/e5c17b?text=Moment+3" class="w-full h-full object-cover object-[50%_32%]" alt="Moment 3" />
+                    <div class="gal-card-overlay">
+                      <span class="text-[10px] font-bold text-[#fceabb]">រៀបចំពិធី</span>
+                    </div>
+                  </div>
+
+                  <!-- Block 2: Full-width Feature Banner -->
+                  <div class="gal-card col-span-2 h-36 border border-[#e5c17b]/35 shadow-lg" onclick="openGalleryLightbox(3)">
+                    <img id="gal-img-3" src="https://placehold.co/600x280/3d060c/e5c17b?text=Moment+4" class="w-full h-full object-cover object-[50%_32%]" alt="Moment 4" />
+                    <div class="gal-card-overlay">
+                      <span class="text-[10px] font-bold text-[#fceabb]">សច្ចាប្រណិធាន</span>
+                      <i class="fa-solid fa-expand text-[10px] text-[#e5c17b]"></i>
+                    </div>
+                  </div>
+
+                  <!-- Block 3: 2 Stacked Left + Tall Right (Mirrored) -->
+                  <div class="gal-card h-[107px] border border-[#e5c17b]/35 shadow-lg" onclick="openGalleryLightbox(4)">
+                    <img id="gal-img-4" src="https://placehold.co/300x260/5c0913/e5c17b?text=Moment+5" class="w-full h-full object-cover object-[50%_32%]" alt="Moment 5" />
+                    <div class="gal-card-overlay">
+                      <span class="text-[10px] font-bold text-[#fceabb]">ស្នាមញញឹម</span>
+                    </div>
+                  </div>
+                  <div class="gal-card row-span-2 h-56 border border-[#e5c17b]/35 shadow-lg" onclick="openGalleryLightbox(5)">
+                    <img id="gal-img-5" src="https://placehold.co/320x520/4d0811/e5c17b?text=Moment+6" class="w-full h-full object-cover object-[50%_28%]" alt="Moment 6" />
+                    <div class="gal-card-overlay">
+                      <span class="text-[10px] font-bold text-[#fceabb]">ក្តីស្រឡាញ់</span>
+                      <i class="fa-solid fa-expand text-[10px] text-[#e5c17b]"></i>
+                    </div>
+                  </div>
+                  <div class="gal-card h-[107px] border border-[#e5c17b]/35 shadow-lg" onclick="openGalleryLightbox(6)">
+                    <img id="gal-img-6" src="https://placehold.co/300x260/6e0f1a/e5c17b?text=Moment+7" class="w-full h-full object-cover object-[50%_32%]" alt="Moment 7" />
+                    <div class="gal-card-overlay">
+                      <span class="text-[10px] font-bold text-[#fceabb]">ថ្ងៃពិសេស</span>
+                    </div>
+                  </div>
+
+                  <!-- Block 4: Full-width Closing Banner -->
+                  <div class="gal-card col-span-2 h-40 border border-[#e5c17b]/40 shadow-xl" onclick="openGalleryLightbox(7)">
+                    <img id="gal-img-7" src="https://placehold.co/600x300/3d060c/e5c17b?text=Forever+Together" class="w-full h-full object-cover object-[50%_32%]" alt="Forever Together" />
+                    <div class="gal-card-overlay">
+                      <span class="text-[10px] font-bold text-[#fceabb]">Forever Together • ជារៀងរហូត</span>
+                      <i class="fa-solid fa-expand text-[10px] text-[#e5c17b]"></i>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- THANK YOU & APOLOGY SECTION -->
+              <section id="sec-thanks" class="reveal-section px-5 py-6 text-center">
+                <div class="flex items-center gap-2 w-32 mx-auto mb-3 opacity-80">
+                  <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#e5c17b]"></span>
+                  <i class="fa-solid fa-diamond text-[7px] text-[#e5c17b]"></i>
+                  <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#e5c17b]"></span>
+                </div>
+                <h3 class="font-moul text-sm gold-text mb-2.5">សូមអរគុណ និងសូមអភ័យទោស</h3>
+                <p class="text-[11px] text-[#f6e3b4]/85 leading-relaxed">
+                  យើងខ្ញុំសូមថ្លែងអំណរគុណយ៉ាងជ្រាលជ្រៅ ចំពោះវត្តមាន និងការចូលរួមប្រសិទ្ធិពរជ័យ របស់ សម្តេច ឯកឧត្តម លោកជំទាវ លោក លោកស្រី អ្នកនាង កញ្ញា ក្នុងពិធីអាពាហ៍ពិពាហ៍របស់យើងខ្ញុំ។ យើងខ្ញុំសូមអភ័យទោស ដែលពុំបានជូនលិខិតអញ្ជើញដោយផ្ទាល់។
+                </p>
+              </section>
+
+              <!-- KHQR GIFT CARD -->
+              <section id="sec-gift" class="reveal-section px-5 py-6 text-center">
+                <h3 class="font-moul text-sm gold-text mb-3">ចងដៃតាមរយៈ KHQR</h3>
+                <div class="bg-white rounded-2xl p-3 max-w-[240px] mx-auto shadow-xl border-2 border-[#e5c17b]/70 text-gray-800">
+                  <img id="prev-qr" src="https://placehold.co/200x200/ffffff/4f0710?text=KHQR+Code" alt="KHQR" class="w-full max-h-[300px] object-contain rounded-xl mb-2.5 mx-auto" />
+                  <p id="prev-bank" class="text-xs font-bold text-[#4d0811] pt-1.5 border-t border-rose-100">ABA: 000 123 456</p>
+                </div>
+              </section>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODALS                                     -->
+  <!-- ========================================== -->
+
+  <!-- Add/Edit Guest Modal -->
+  <div id="guest-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-rose-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="guest-modal-title" class="text-lg font-bold text-gray-800">បន្ថែមភ្ញៀវថ្មី</h3>
+        <button onclick="closeModal('guest-modal')" class="w-8 h-8 rounded-full hover:bg-rose-50 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="guest-form" onsubmit="saveGuest(event)" class="space-y-3">
+        <input type="hidden" id="guest-id" />
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">ឈ្មោះភ្ញៀវ *</label>
+          <input id="guest-name" type="text" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">ឈ្មោះហៅក្រៅ ឬជាអង់គ្លេស</label>
+          <input id="guest-nickname" type="text" placeholder="N/A" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">ក្រុម</label>
+            <select id="guest-group" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:border-brand-500">
+              <option value="ខាងកូនកំលោះ">ខាងកូនកំលោះ</option>
+              <option value="ខាងកូនក្រមុំ">ខាងកូនក្រមុំ</option>
+              <option value="ភ្ញៀវរួម">ភ្ញៀវរួម</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">ស្លាក</label>
+            <select id="guest-tag" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:border-brand-500">
+              <option value="មិត្តភក្តិវិទ្យាល័យ">មិត្តភក្តិវិទ្យាល័យ</option>
+              <option value="សហការី">សហការី</option>
+              <option value="សាច់ញាតិ">សាច់ញាតិ</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">ស្ថានភាព</label>
+          <select id="guest-status" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white focus:outline-none focus:border-brand-500">
+            <option value="មិនទាន់ឆ្លើយតប">មិនទាន់ឆ្លើយតប</option>
+            <option value="ចូលរួម">ចូលរួម</option>
+            <option value="មិនអាចចូលរួម">មិនអាចចូលរួម</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">សារជូនពរ</label>
+          <input id="guest-wish" type="text" placeholder="N/A" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">កំណត់ចំណាំ</label>
+          <input id="guest-note" type="text" placeholder="N/A" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('guest-modal')" class="px-4 py-2 text-sm font-bold text-gray-600 bg-gray-100 hover:bg-gray-200 rounded-full">បោះបង់</button>
+          <button type="submit" class="px-5 py-2 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-full shadow-sm">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- QR & Personalized Link Modal -->
+  <div id="qr-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl border border-rose-100 text-center">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-gray-800">តំណភ្ជាប់ & QR Code ភ្ញៀវ</h3>
+        <button onclick="closeModal('qr-modal')" class="w-8 h-8 rounded-full hover:bg-rose-50 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <p id="qr-guest-name" class="text-sm font-bold text-brand-700 mb-3"></p>
+      <div class="p-3 bg-rose-50/50 rounded-2xl border border-rose-100 inline-block mb-3">
+        <img id="qr-modal-img" src="" alt="QR Code" class="w-44 h-44 rounded-lg" />
+      </div>
+      <div class="bg-gray-50 rounded-xl p-2.5 text-[11px] text-gray-600 break-all mb-4 border border-gray-200" id="qr-modal-link"></div>
+      <div class="flex gap-2">
+        <button onclick="copyModalLink()" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold py-2.5 rounded-full transition">
+          <i class="fa-solid fa-copy mr-1"></i> ចម្លង Link
+        </button>
+        <button onclick="sendModalInviteTelegram()" class="flex-1 bg-sky-500 hover:bg-sky-600 text-white text-sm font-bold py-2.5 rounded-full transition">
+          <i class="fa-solid fa-paper-plane mr-1"></i> ផ្ញើ Telegram
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expense Modal -->
+  <div id="expense-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-rose-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-gray-800">បន្ថែមចំណាយថ្មី</h3>
+        <button onclick="closeModal('expense-modal')" class="w-8 h-8 rounded-full hover:bg-rose-50 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveExpense(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">បរិយាយ *</label>
+          <input id="exp-title" type="text" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">ប្រភេទ</label>
+            <select id="exp-cat" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white">
+              <option value="ទីតាំង & ម្ហូប">ទីតាំង & ម្ហូប</option>
+              <option value="សំលៀកបំពាក់">សំលៀកបំពាក់</option>
+              <option value="តុបតែង & ផ្កា">តុបតែង & ផ្កា</option>
+              <option value="ថតរូប & វីដេអូ">ថតរូប & វីដេអូ</option>
+              <option value="ផ្សេងៗ">ផ្សេងៗ</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">ទឹកប្រាក់ (USD) *</label>
+            <input id="exp-amount" type="number" min="0" step="0.01" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl" />
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <input id="exp-paid" type="checkbox" class="rounded text-brand-600 focus:ring-brand-500" />
+          <label for="exp-paid" class="text-sm text-gray-700">បានបង់រួចរាល់</label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('expense-modal')" class="px-4 py-2 text-sm font-bold text-gray-600 bg-gray-100 rounded-full">បោះបង់</button>
+          <button type="submit" class="px-5 py-2 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-full">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gift Modal -->
+  <div id="gift-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-rose-100">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold text-gray-800">កត់ត្រាចំណងដៃថ្មី</h3>
+        <button onclick="closeModal('gift-modal')" class="w-8 h-8 rounded-full hover:bg-rose-50 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="saveGift(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">ឈ្មោះភ្ញៀវ *</label>
+          <input id="gift-name" type="text" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-brand-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">ចំនួនទឹកប្រាក់ *</label>
+            <input id="gift-amount" type="number" min="0" step="0.01" required class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">រូបិយប័ណ្ណ</label>
+            <select id="gift-currency" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white">
+              <option value="USD">USD ($)</option>
+              <option value="KHR">KHR (៛)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">វិធីសាស្ត្រទូទាត់</label>
+          <select id="gift-method" class="w-full px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white">
+            <option value="KHQR">KHQR</option>
+            <option value="ABA">ABA</option>
+            <option value="សាច់ប្រាក់">សាច់ប្រាក់ (Cash)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-600 mb-1">កំណត់ចំណាំ</label>
+          <input id="gift-note" type="text" placeholder="N/A" class="w-full px-3.5 py-2 text-sm border border-gray-200 rounded-xl" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('gift-modal')" class="px-4 py-2 text-sm font-bold text-gray-600 bg-gray-100 rounded-full">បោះបង់</button>
+          <button type="submit" class="px-5 py-2 text-sm font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-full">រក្សាទុក</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 bg-gray-900 text-white text-sm font-medium px-5 py-3 rounded-2xl shadow-lg opacity-0 pointer-events-none transition-all duration-300 translate-y-2 flex items-center gap-2">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- Google Sheets Integration Modal -->
+  <div id="sheets-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-xl border border-rose-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i class="fa-solid fa-table"></i>
+          </div>
+          <h3 class="text-base font-bold text-gray-800">ភ្ជាប់ទៅ Google Sheets</h3>
+        </div>
+        <button onclick="closeModal('sheets-modal')" class="w-8 h-8 rounded-full hover:bg-rose-50 text-gray-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="bg-emerald-50/60 border border-emerald-100 rounded-2xl p-3.5 text-xs text-emerald-900 space-y-1.5 leading-relaxed">
+        <p class="font-bold">របៀបភ្ជាប់ (ធ្វើតែ ១ ដងគត់)៖</p>
+        <ol class="list-decimal list-inside space-y-1">
+          <li>បង្កើត <b>Google Sheet</b> ថ្មីមួយ</li>
+          <li>ចុច <b>Extensions &rarr; Apps Script</b></li>
+          <li>ចុចប៊ូតុង <b>«ចម្លងកូដ Script»</b> ខាងក្រោម ហើយ Paste ជំនួសកូដចាស់</li>
+          <li>ចុច <b>Deploy &rarr; New deployment &rarr; Web app</b> (ជ្រើស <i>Anyone</i>)</li>
+          <li>Copy <b>Web app URL</b> មកដាក់ក្នុងប្រអប់ខាងក្រោម</li>
+        </ol>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold text-gray-600 mb-1">Google Apps Script Web App URL</label>
+        <input id="sheets-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2 text-xs border border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500" />
+      </div>
+
+      <div class="flex items-center justify-between bg-gray-50 border border-gray-100 rounded-xl px-3.5 py-2.5">
+        <label for="sheets-autosync-toggle" class="flex items-center gap-2 text-xs font-bold text-gray-700 cursor-pointer select-none">
+          <input id="sheets-autosync-toggle" type="checkbox" onchange="toggleSheetsAutoSync()" class="w-4 h-4 accent-emerald-600 rounded" />
+          <span>Auto-Sync ស្វ័យប្រវត្តិរាល់ពេលកែប្រែទិន្នន័យ</span>
+        </label>
+        <span id="sheets-status-text" class="text-[11px] text-gray-500">មិនទាន់ភ្ជាប់</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2 justify-between items-center pt-1">
+        <button type="button" onclick="copyAppsScriptCode()" class="px-3.5 py-2 text-xs font-bold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-full transition">
+          <i class="fa-solid fa-code mr-1"></i>ចម្លងកូដ Script
+        </button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="saveSheetsUrl()" class="px-3.5 py-2 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-full transition">
+            រក្សាទុក URL
+          </button>
+          <button type="button" onclick="loadFromGoogleSheets()" class="px-3.5 py-2 text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-full transition">
+            <i class="fa-solid fa-cloud-arrow-down mr-1"></i>ទាញយកពី Sheets
+          </button>
+          <button type="button" onclick="syncToGoogleSheets()" class="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-full shadow-sm transition">
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Sync ទៅ Sheets
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+    <button onclick="stepGalleryLightbox(1)" class="absolute right-3 sm:right-8 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-[#fceabb] flex items-center justify-center border border-[#e5c17b]/40 transition">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <script>
+    // ==========================================
+    // STATE & LOCAL STORAGE
+    // ==========================================
+    const STORAGE_KEY = 'my_wedding_system_v1';
+
+    const defaultState = {
+      capacity: 20,
+      guests: [
+        {
+          id: 'g1',
+          name: 'អភិរក្ស & ស្រីខេត',
+          initials: 'អ&',
+          nickname: 'N/A',
+          group: 'ខាងកូនកំលោះ',
+          tag: 'មិត្តភក្តិវិទ្យាល័យ',
+          status: 'មិនទាន់ឆ្លើយតប',
+          wish: 'N/A',
+          note: 'N/A'
+        }
+      ],
+      expenses: [
+        { id: 'e1', title: 'កក់ទីតាំងសាលកោះពេជ្រ', cat: 'ទីតាំង & ម្ហូប', amount: 1500, paid: true },
+        { id: 'e2', title: 'ឈុតកូនកំលោះ-កូនក្រមុំ', cat: 'សំលៀកបំពាក់', amount: 650, paid: false }
+      ],
+      gifts: [
+        { id: 'gf1', name: 'លោក សុខ ចាន់ដា', amount: 100, currency: 'USD', method: 'ABA', note: 'N/A' }
+      ],
+      template: {
+        monogram: 'ស & ល',
+        coverGuest: 'លោក សុខ រតនៈវិសាល និងភរិយា',
+        groom: 'សុខ វិសាល',
+        bride: 'ហេង ស្រីនាង',
+        groomParents: 'លោក សុខ ចាន់ដា\nអ្នកស្រី កែវ ម៉ាលី',
+        brideParents: 'លោក ហេង វុទ្ធី\nអ្នកស្រី លឹម សុភា',
+        date: '2027-02-14T17:00',
+        dateText: 'ថ្ងៃអាទិត្យ ទី ១៤ ខែ កុម្ភៈ ឆ្នាំ ២០២៧',
+        venue: 'មជ្ឈមណ្ឌលកោះពេជ្រ (អគារ A)',
+        map: 'https://maps.google.com/?q=Koh+Pich+Phnom+Penh',
+        photo: 'https://placehold.co/360x480/5c0913/e5c17b?text=Couple+Portrait',
+        groomPhoto: '',
+        bridePhoto: '',
+        kbach: '',
+        bgPattern: '',
+        bank: 'ABA: 000 123 456',
+        qr: '',
+        musicUrl: 'https://youtu.be/2UYHx7jhsoE?si=Rz1yyxLlU7L79HsA',
+        introPhotos: [
+          'https://placehold.co/480x760/5c0913/e5c17b?text=Moment+1',
+          'https://placehold.co/480x760/4d0811/e5c17b?text=Moment+2',
+          'https://placehold.co/480x760/6e0f1a/e5c17b?text=Moment+3',
+          'https://placehold.co/480x760/3d060c/e5c17b?text=Moment+4'
+        ],
+        galleryPhotos: [
+          'https://placehold.co/320x520/5c0913/e5c17b?text=Moment+1',
+          'https://placehold.co/300x260/4d0811/e5c17b?text=Moment+2',
+          'https://placehold.co/300x260/6e0f1a/e5c17b?text=Moment+3',
+          'https://placehold.co/600x280/3d060c/e5c17b?text=Moment+4',
+          'https://placehold.co/300x260/5c0913/e5c17b?text=Moment+5',
+          'https://placehold.co/320x520/4d0811/e5c17b?text=Moment+6',
+          'https://placehold.co/300x260/6e0f1a/e5c17b?text=Moment+7',
+          'https://placehold.co/600x300/3d060c/e5c17b?text=Forever+Together'
+        ],
+        scheduleDay1Label: 'ថ្ងៃទី ១ • ពិធីសូត្រមន្ត',
+        scheduleDay2Label: 'ថ្ងៃទី ២ • ពិធីមង្គលការ',
+        schedule: [
+          { day: 1, time: 'ម៉ោង ០៣:០០ រសៀល', title: 'ជួបជុំភ្ញៀវកិត្តិយស' },
+          { day: 1, time: 'ម៉ោង ០៤:០០ រសៀល', title: 'ពិធីសូត្រមន្តចម្រើនព្រះបរិត្ត' },
+          { day: 1, time: 'ម៉ោង ០៦:០០ ល្ងាច', title: 'ពិសាភោជនាហារពេលល្ងាច' },
+          { day: 2, time: 'ម៉ោង ០៧:០០ ព្រឹក', title: 'ពិធីហែជំនូន (កំណត់)' },
+          { day: 2, time: 'ម៉ោង ០៩:០០ ព្រឹក', title: 'ពិធីកាត់សក់បង្កក់សិរី' },
+          { day: 2, time: 'ម៉ោង ១០:៣០ ព្រឹក', title: 'ពិធីសែនចងដៃ និងពុទ្ធាភិសេក' },
+          { day: 2, time: 'ម៉ោង ០៥:០០ ល្ងាច', title: 'ពិសាភោជនាហារពេលល្ងាច' }
+        ],
+        wishes: [
+          { name: 'លោក ចន្ទ សុខសួស្តី', msg: 'សូមជូនពរគូស្វាមីភរិយាថ្មី ស្រឡាញ់គ្នាជារៀងរហូត!', time: '13-10-2026 | 23:36' }
+        ]
+      }
+    };
+
+    let state = loadState();
+    let guestPage = 1;
+    let guestPerPage = 10;
+    let selectedGuestIds = new Set();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          template: { ...defaultState.template, ...(parsed.template || {}) }
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function persistState(skipRemoteSync = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage full:', e);
+        if (typeof showToast === 'function') {
+          showToast('ទំហំផ្ទុករូបភាពពេញ! សូមប្រើរូបភាពតូចជាងនេះ ឬដាក់ជា URL');
+        }
+      }
+      updateDashboard();
+      if (!skipRemoteSync) {
+        scheduleAutoSyncToSheets();
+      }
+    }
+
+    // ==========================================
+    // NAVIGATION TABS
+    // ==========================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.add('hidden');
+        p.classList.remove('active');
+      });
+      const target = document.getElementById('tab-' + tabName);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('bg-rose-50', isActive);
+        btn.classList.toggle('text-brand-700', isActive);
+        btn.classList.toggle('border-2', isActive);
+        btn.classList.toggle('border-brand-600', isActive);
+        btn.classList.toggle('shadow-sm', isActive);
+        btn.classList.toggle('text-gray-600', !isActive);
+      });
+    }
+
+    // ==========================================
+    // DASHBOARD
+    // ==========================================
+    function updateDashboard() {
+      const totalGuests = state.guests.length;
+      const confirmed = state.guests.filter(g => g.status === 'ចូលរួម').length;
+      const pending = state.guests.filter(g => g.status === 'មិនទាន់ឆ្លើយតប').length;
+      const declined = state.guests.filter(g => g.status === 'មិនអាចចូលរួម').length;
+      const totalExp = state.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const totalGiftsUsd = state.gifts.filter(g => g.currency === 'USD').reduce((s, g) => s + Number(g.amount || 0), 0);
+
+      const elTotal = document.getElementById('dash-total-guests');
+      const elConf = document.getElementById('dash-confirmed-guests');
+      const elExp = document.getElementById('dash-total-expenses');
+      const elGifts = document.getElementById('dash-total-gifts');
+
+      if (elTotal) elTotal.innerText = totalGuests;
+      if (elConf) elConf.innerText = confirmed;
+      if (elExp) elExp.innerText = '$' + totalExp.toLocaleString();
+      if (elGifts) elGifts.innerText = '$' + totalGiftsUsd.toLocaleString();
+
+      const pct = (n) => totalGuests === 0 ? 0 : Math.round((n / totalGuests) * 100);
+      const pConf = pct(confirmed), pPend = pct(pending), pDec = pct(declined);
+
+      const setBar = (barId, textId, val) => {
+        const bar = document.getElementById(barId);
+        const txt = document.getElementById(textId);
+        if (bar) bar.style.width = val + '%';
+        if (txt) txt.innerText = val + '%';
+      };
+      setBar('prog-confirmed-bar', 'prog-confirmed-text', pConf);
+      setBar('prog-pending-bar', 'prog-pending-text', pPend);
+      setBar('prog-declined-bar', 'prog-declined-text', pDec);
+    }
+
+    // ==========================================
+    // GUESTS
+    // ==========================================
+    function getFilteredGuests() {
+      const q = (document.getElementById('guest-search')?.value || '').trim().toLowerCase();
+      const grp = document.getElementById('guest-filter-group')?.value || 'ALL';
+      const tag = document.getElementById('guest-filter-tag')?.value || 'ALL';
+      return state.guests.filter(g => {
+        const matchQ = !q || g.name.toLowerCase().includes(q) || (g.nickname || '').toLowerCase().includes(q);
+        const matchG = grp === 'ALL' || g.group === grp;
+        const matchT = tag === 'ALL' || g.tag === tag;
+        return matchQ && matchG && matchT;
+      });
+    }
+
+    function renderGuests() {
+      const filtered = getFilteredGuests();
+      const total = filtered.length;
+      const maxPage = Math.max(1, Math.ceil(total / guestPerPage));
+      if (guestPage > maxPage) guestPage = maxPage;
+
+      document.getElementById('guest-capacity-counter').innerText = `${state.guests.length}/${state.capacity}`;
+      document.getElementById('guest-total-count').innerText = total;
+      document.getElementById('guest-page-info').innerText = `ទំព័រ ${guestPage} នៃ ${maxPage}`;
+
+      const start = (guestPage - 1) * guestPerPage;
+      const pageItems = filtered.slice(start, start + guestPerPage);
+      const tbody = document.getElementById('guest-table-body');
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-8 text-center text-gray-400">មិនមានទិន្នន័យភ្ញៀវទេ</td></tr>`;
+        document.getElementById('btn-delete-selected').disabled = true;
+        return;
+      }
+
+      tbody.innerHTML = pageItems.map(g => {
+        const groupColor = g.group === 'ខាងកូនកំលោះ'
+          ? 'bg-brand-600 text-white'
+          : g.group === 'ខាងកូនក្រមុំ'
+          ? 'bg-amber-500 text-white'
+          : 'bg-indigo-500 text-white';
+        const statusColor = g.status === 'ចូលរួម'
+          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+          : g.status === 'មិនអាចចូលរួម'
+          ? 'bg-rose-50 text-rose-700 border-rose-200'
+          : 'bg-gray-50 text-gray-600 border-gray-200';
+        const checked = selectedGuestIds.has(g.id) ? 'checked' : '';
+        return `
+          <tr class="hover:bg-rose-50/30 transition">
+            <td class="py-3.5 px-4">
+              <input type="checkbox" ${checked} onchange="toggleSelectGuest('${g.id}', this.checked)" class="rounded border-gray-300 text-brand-600" />
+            </td>
+            <td class="py-3.5 px-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-lime-100 text-emerald-800 text-[11px] font-bold flex items-center justify-center shrink-0">${g.initials || g.name.slice(0, 2)}</div>
+                <span class="font-bold text-gray-800">${g.name}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-3 text-gray-500">${g.nickname || 'N/A'}</td>
+            <td class="py-3.5 px-3">
+              <span class="inline-block text-[11px] font-bold px-3 py-1 rounded-full ${groupColor}">${g.group}</span>
+            </td>
+            <td class="py-3.5 px-3">
+              <span class="inline-block text-[11px] font-medium px-3 py-1 rounded-full bg-gray-100 text-gray-700">${g.tag}</span>
+            </td>
+            <td class="py-3.5 px-3">
+              <span class="inline-block text-[11px] font-medium px-3 py-1 rounded-full border ${statusColor}">${g.status}</span>
+            </td>
+            <td class="py-3.5 px-3 text-gray-500 max-w-[140px] truncate" title="${g.wish || 'N/A'}">${g.wish || 'N/A'}</td>
+            <td class="py-3.5 px-3 text-gray-500 max-w-[120px] truncate" title="${g.note || 'N/A'}">${g.note || 'N/A'}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="cycleGuestStatus('${g.id}')" title="ប្តូរស្ថានភាព" class="w-8 h-8 rounded-full bg-brand-600 hover:bg-brand-700 text-white flex items-center justify-center shadow-sm transition">
+                  <i class="fa-solid fa-check-double text-xs"></i>
+                </button>
+                <button onclick="copyGuestInviteLink('${g.id}')" title="ចម្លង Link ផ្ញើជូនភ្ញៀវ" class="w-8 h-8 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center transition">
+                  <i class="fa-solid fa-link text-xs"></i>
+                </button>
+                <button onclick="sendGuestInviteTelegram('${g.id}')" title="ផ្ញើតាម Telegram" class="w-8 h-8 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-600 border border-sky-200 flex items-center justify-center transition">
+                  <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+                <button onclick="openQrModal('${g.id}')" title="មើល QR & Link" class="w-8 h-8 rounded-full bg-white hover:bg-rose-50 text-gray-600 border border-gray-200 flex items-center justify-center transition">
+                  <i class="fa-solid fa-qrcode text-xs"></i>
+                </button>
+                <button onclick="openGuestModal('${g.id}')" title="កែប្រែ" class="w-8 h-8 rounded-full bg-white hover:bg-rose-50 text-gray-600 border border-gray-200 flex items-center justify-center transition">
+                  <i class="fa-solid fa-ellipsis-vertical text-xs"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('btn-delete-selected').disabled = selectedGuestIds.size === 0;
+    }
+
+    function toggleSelectGuest(id, isChecked) {
+      if (isChecked) selectedGuestIds.add(id);
+      else selectedGuestIds.delete(id);
+      document.getElementById('btn-delete-selected').disabled = selectedGuestIds.size === 0;
+    }
+
+    function toggleSelectAllGuests(checkbox) {
+      const filtered = getFilteredGuests();
+      if (checkbox.checked) filtered.forEach(g => selectedGuestIds.add(g.id));
+      else selectedGuestIds.clear();
+      renderGuests();
+    }
+
+    function deleteSelectedGuests() {
+      if (selectedGuestIds.size === 0) return;
+      state.guests = state.guests.filter(g => !selectedGuestIds.has(g.id));
+      selectedGuestIds.clear();
+      document.getElementById('select-all-guests').checked = false;
+      persistState();
+      renderGuests();
+      showToast('បានលុបភ្ញៀវដែលបានជ្រើសរើស');
+    }
+
+    function cycleGuestStatus(id) {
+      const order = ['មិនទាន់ឆ្លើយតប', 'ចូលរួម', 'មិនអាចចូលរួម'];
+      const g = state.guests.find(x => x.id === id);
+      if (!g) return;
+      g.status = order[(order.indexOf(g.status) + 1) % order.length];
+      persistState();
+      renderGuests();
+      showToast(`បានប្តូរស្ថានភាព ${g.name} ទៅជា "${g.status}"`);
+    }
+
+    function increaseGuestCapacity() {
+      state.capacity += 10;
+      persistState();
+      renderGuests();
+      showToast(`បានថែមចំនួនភ្ញៀវដល់ ${state.capacity}`);
+    }
+
+    function openGuestModal(id = null) {
+      const modal = document.getElementById('guest-modal');
+      const title = document.getElementById('guest-modal-title');
+      if (id) {
+        const g = state.guests.find(x => x.id === id);
+        if (!g) return;
+        title.innerText = 'កែប្រែព័ត៌មានភ្ញៀវ';
+        document.getElementById('guest-id').value = g.id;
+        document.getElementById('guest-name').value = g.name;
+        document.getElementById('guest-nickname').value = g.nickname || '';
+        document.getElementById('guest-group').value = g.group;
+        document.getElementById('guest-tag').value = g.tag;
+        document.getElementById('guest-status').value = g.status;
+        document.getElementById('guest-wish').value = g.wish || '';
+        document.getElementById('guest-note').value = g.note || '';
+      } else {
+        title.innerText = 'បន្ថែមភ្ញៀវថ្មី';
+        document.getElementById('guest-form').reset();
+        document.getElementById('guest-id').value = '';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function saveGuest(e) {
+      e.preventDefault();
+      const id = document.getElementById('guest-id').value;
+      const name = document.getElementById('guest-name').value.trim();
+      const data = {
+        name,
+        initials: name.slice(0, 2),
+        nickname: document.getElementById('guest-nickname').value.trim() || 'N/A',
+        group: document.getElementById('guest-group').value,
+        tag: document.getElementById('guest-tag').value,
+        status: document.getElementById('guest-status').value,
+        wish: document.getElementById('guest-wish').value.trim() || 'N/A',
+        note: document.getElementById('guest-note').value.trim() || 'N/A'
+      };
+
+      if (id) {
+        const idx = state.guests.findIndex(x => x.id === id);
+        if (idx !== -1) state.guests[idx] = { ...state.guests[idx], ...data };
+        showToast('បានកែប្រែព័ត៌មានភ្ញៀវ');
+      } else {
+        state.guests.unshift({ id: 'g' + Date.now(), ...data });
+        showToast('បានបន្ថែមភ្ញៀវថ្មីដោយជោគជ័យ');
+      }
+      persistState();
+      renderGuests();
+      closeModal('guest-modal');
+    }
+
+    function getGuestInviteUrl(guestName) {
+      return `${window.location.origin}${window.location.pathname}?to=${encodeURIComponent(guestName)}`;
+    }
+
+    function copyGuestInviteLink(id) {
+      const g = state.guests.find(x => x.id === id);
+      if (!g) return;
+      const inviteUrl = getGuestInviteUrl(g.name);
+      copyTextToClipboard(inviteUrl, `បានចម្លង Link ជូន ${g.name}!`);
+    }
+
+    function sendGuestInviteTelegram(id) {
+      const g = state.guests.find(x => x.id === id);
+      if (!g) return;
+      const inviteUrl = getGuestInviteUrl(g.name);
+      const msg = `សូមគោរពអញ្ជើញ ${g.name} ចូលរួមក្នុងពិធីមង្គលការរបស់ ${state.template.groom} & ${state.template.bride} 💐`;
+      window.open(`https://t.me/share/url?url=${encodeURIComponent(inviteUrl)}&text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    function copyAllGuestInviteLinks() {
+      const list = getFilteredGuests();
+      if (!list.length) {
+        showToast('មិនមានភ្ញៀវក្នុងបញ្ជីទេ');
+        return;
+      }
+      const text = list.map((g, idx) => `${idx + 1}. ${g.name}\n${getGuestInviteUrl(g.name)}`).join('\n\n');
+      copyTextToClipboard(text, `បានចម្លង Link ភ្ញៀវទាំង ${list.length} នាក់!`);
+    }
+
+    let currentQrGuestName = '';
+
+    function openQrModal(id) {
+      const g = state.guests.find(x => x.id === id);
+      if (!g) return;
+      currentQrGuestName = g.name;
+      const inviteUrl = getGuestInviteUrl(g.name);
+      document.getElementById('qr-guest-name').innerText = `ជូនចំពោះ៖ ${g.name}`;
+      document.getElementById('qr-modal-link').innerText = inviteUrl;
+      document.getElementById('qr-modal-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(inviteUrl)}`;
+      const modal = document.getElementById('qr-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function copyModalLink() {
+      const link = document.getElementById('qr-modal-link').innerText;
+      copyTextToClipboard(link, 'បានចម្លងតំណភ្ជាប់អញ្ជើញ!');
+    }
+
+    function sendModalInviteTelegram() {
+      const link = document.getElementById('qr-modal-link').innerText;
+      const msg = `សូមគោរពអញ្ជើញ ${currentQrGuestName} ចូលរួមក្នុងពិធីមង្គលការរបស់ ${state.template.groom} & ${state.template.bride} 💐`;
+      window.open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    function changeGuestPerPage() {
+      guestPerPage = Number(document.getElementById('guest-per-page').value);
+      guestPage = 1;
+      renderGuests();
+    }
+    function setGuestPage(p) { guestPage = p; renderGuests(); }
+    function prevGuestPage() { if (guestPage > 1) { guestPage--; renderGuests(); } }
+    function nextGuestPage() {
+      const max = Math.max(1, Math.ceil(getFilteredGuests().length / guestPerPage));
+      if (guestPage < max) { guestPage++; renderGuests(); }
+    }
+    function lastGuestPage() {
+      guestPage = Math.max(1, Math.ceil(getFilteredGuests().length / guestPerPage));
+      renderGuests();
+    }
+
+    // ==========================================
+    // EXPENSES
+    // ==========================================
+    function renderExpenses() {
+      const cat = document.getElementById('exp-filter-cat').value;
+      const filtered = state.expenses.filter(e => cat === 'ALL' || e.cat === cat);
+
+      const total = state.expenses.reduce((s, e) => s + Number(e.amount), 0);
+      const paid = state.expenses.filter(e => e.paid).reduce((s, e) => s + Number(e.amount), 0);
+
+      document.getElementById('exp-summary-total').innerText = '$' + total.toLocaleString();
+      document.getElementById('exp-summary-paid').innerText = '$' + paid.toLocaleString();
+      document.getElementById('exp-summary-unpaid').innerText = '$' + (total - paid).toLocaleString();
+
+      const tbody = document.getElementById('expense-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-gray-400">មិនមានកំណត់ត្រាចំណាយទេ</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(e => `
+        <tr class="hover:bg-rose-50/30">
+          <td class="py-3 px-4 font-bold text-gray-800">${e.title}</td>
+          <td class="py-3 px-3"><span class="text-xs px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">${e.cat}</span></td>
+          <td class="py-3 px-3 font-bold text-brand-700">$${Number(e.amount).toLocaleString()}</td>
+          <td class="py-3 px-3">
+            <button onclick="toggleExpensePaid('${e.id}')" class="text-xs font-bold px-3 py-1 rounded-full border ${e.paid ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">
+              ${e.paid ? 'បានបង់រួច' : 'មិនទាន់បង់'}
+            </button>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="deleteExpense('${e.id}')" class="text-rose-500 hover:text-rose-700 px-2"><i class="fa-regular fa-trash-can"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openExpenseModal() {
+      const m = document.getElementById('expense-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function saveExpense(e) {
+      e.preventDefault();
+      state.expenses.unshift({
+        id: 'e' + Date.now(),
+        title: document.getElementById('exp-title').value.trim(),
+        cat: document.getElementById('exp-cat').value,
+        amount: Number(document.getElementById('exp-amount').value),
+        paid: document.getElementById('exp-paid').checked
+      });
+      e.target.reset();
+      persistState();
+      renderExpenses();
+      closeModal('expense-modal');
+      showToast('បានបន្ថែមចំណាយថ្មី');
+    }
+
+    function toggleExpensePaid(id) {
+      const item = state.expenses.find(e => e.id === id);
+      if (item) { item.paid = !item.paid; persistState(); renderExpenses(); }
+    }
+
+    function deleteExpense(id) {
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      persistState(); renderExpenses(); showToast('បានលុបកំណត់ត្រាចំណាយ');
+    }
+
+    // ==========================================
+    // GIFTS
+    // ==========================================
+    function renderGifts() {
+      const q = document.getElementById('gift-search').value.trim().toLowerCase();
+      const filtered = state.gifts.filter(g => !q || g.name.toLowerCase().includes(q));
+
+      const totalUsd = state.gifts.filter(g => g.currency === 'USD').reduce((s, g) => s + Number(g.amount), 0);
+      const totalKhr = state.gifts.filter(g => g.currency === 'KHR').reduce((s, g) => s + Number(g.amount), 0);
+      document.getElementById('gift-total-usd').innerText = '$' + totalUsd.toLocaleString();
+      document.getElementById('gift-total-khr').innerText = totalKhr.toLocaleString() + ' ៛';
+
+      const tbody = document.getElementById('gift-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-gray-400">មិនមានកំណត់ត្រាចំណងដៃទេ</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(g => `
+        <tr class="hover:bg-rose-50/30">
+          <td class="py-3 px-4 font-bold text-gray-800">${g.name}</td>
+          <td class="py-3 px-3 font-bold ${g.currency === 'USD' ? 'text-brand-700' : 'text-emerald-700'}">
+            ${g.currency === 'USD' ? '$' + Number(g.amount).toLocaleString() : Number(g.amount).toLocaleString() + ' ៛'}
+          </td>
+          <td class="py-3 px-3"><span class="text-xs px-2.5 py-1 rounded-full bg-rose-50 text-brand-700 font-bold">${g.method}</span></td>
+          <td class="py-3 px-3 text-gray-500">${g.note || 'N/A'}</td>
+          <td class="py-3 px-4 text-right">
+            <button onclick="deleteGift('${g.id}')" class="text-rose-500 hover:text-rose-700 px-2"><i class="fa-regular fa-trash-can"></i></button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openGiftModal() {
+      const m = document.getElementById('gift-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function saveGift(e) {
+      e.preventDefault();
+      state.gifts.unshift({
+        id: 'gf' + Date.now(),
+        name: document.getElementById('gift-name').value.trim(),
+        amount: Number(document.getElementById('gift-amount').value),
+        currency: document.getElementById('gift-currency').value,
+        method: document.getElementById('gift-method').value,
+        note: document.getElementById('gift-note').value.trim() || 'N/A'
+      });
+      e.target.reset();
+      persistState();
+      renderGifts();
+      closeModal('gift-modal');
+      showToast('បានកត់ត្រាចំណងដៃថ្មី');
+    }
+
+    function deleteGift(id) {
+      state.gifts = state.gifts.filter(g => g.id !== id);
+      persistState(); renderGifts(); showToast('បានលុបកំណត់ត្រាចំណងដៃ');
+    }
+
+    // ==========================================
+    // TEMPLATE EDITOR & LIVE PREVIEW
+    // ==========================================
+    let previewMusicOn = false;
+
+    function initRoyalFx() {
+      const layer = document.getElementById('fx-layer');
+      if (!layer || layer.dataset.init === '1') return;
+      layer.dataset.init = '1';
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-dot';
+        dot.style.left = Math.random() * 100 + '%';
+        dot.style.top = Math.random() * 100 + '%';
+        dot.style.animationDelay = (Math.random() * 4).toFixed(2) + 's';
+        dot.style.animationDuration = (3 + Math.random() * 3).toFixed(2) + 's';
+        layer.appendChild(dot);
+      }
+      for (let i = 0; i < 8; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal-el';
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.animationDelay = (Math.random() * 7).toFixed(2) + 's';
+        petal.style.animationDuration = (7 + Math.random() * 4).toFixed(2) + 's';
+        layer.appendChild(petal);
+      }
+      initScrollReveal();
+    }
+
+    let scrollPopObserver = null;
+
+    function initScrollReveal() {
+      const container = document.getElementById('royal-scroll-container');
+      if (!container) return;
+      if (scrollPopObserver) scrollPopObserver.disconnect();
+
+      scrollPopObserver = new IntersectionObserver((entries) => {
+        let batchIdx = 0;
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.classList.contains('is-popped')) {
+            entry.target.style.transitionDelay = `${Math.min(batchIdx * 95, 570)}ms`;
+            entry.target.classList.add('is-popped');
+            batchIdx++;
+            scrollPopObserver.unobserve(entry.target);
+          }
+        });
+      }, { root: container, threshold: 0.1, rootMargin: '0px 0px -18px 0px' });
+
+      observeScrollPopElements();
+    }
+
+    function observeScrollPopElements() {
+      const container = document.getElementById('royal-scroll-container');
+      if (!container || !scrollPopObserver) return;
+      const targets = container.querySelectorAll(
+        'section > h3, section > p, section > .font-moul, section > .font-script, ' +
+        '#prev-groom-parents, #prev-bride-parents, #sec-date .grid > div, #prev-venue, #sec-date a, ' +
+        '#prev-schedule-list .grid, #prev-schedule-list .flex.justify-center, ' +
+        '#sec-gallery .gal-card, #sec-gift > div, #sec-wishes form, #prev-wishes-list > div'
+      );
+      targets.forEach(el => {
+        if (!el.classList.contains('scroll-pop')) {
+          el.classList.add('scroll-pop');
+        }
+        if (!el.classList.contains('is-popped')) {
+          scrollPopObserver.observe(el);
+        }
+      });
+    }
+
+    function handleMatchstickSlide(val) {
+      const seal = document.getElementById('wax-seal-el');
+      if (seal) {
+        if (Number(val) > 45) seal.classList.add('lit');
+        else seal.classList.remove('lit');
+      }
+      if (Number(val) >= 88) {
+        openEnvelopeCover();
+      }
+    }
+
+    function launchButterflyTransition() {
+      const frame = document.getElementById('royal-card-frame');
+      if (!frame) return;
+      const fx = document.createElement('div');
+      fx.className = 'absolute inset-0 overflow-hidden pointer-events-none z-40';
+      frame.appendChild(fx);
+
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const b = document.createElement('div');
+        b.className = 'butterfly-wrap';
+        const startX = 12 + Math.random() * 76;
+        const startY = 58 + Math.random() * 34;
+        const size = 24 + Math.round(Math.random() * 18);
+        const txMid = (Math.random() * 140 - 70).toFixed(0) + 'px';
+        const tyMid = (-130 - Math.random() * 110).toFixed(0) + 'px';
+        const txEnd = (Math.random() * 180 - 90).toFixed(0) + 'px';
+        const tyEnd = (-340 - Math.random() * 180).toFixed(0) + 'px';
+        b.style.left = startX + '%';
+        b.style.top = startY + '%';
+        b.style.width = size + 'px';
+        b.style.height = size + 'px';
+        b.style.setProperty('--dur', (2.6 + Math.random() * 1.4).toFixed(2) + 's');
+        b.style.setProperty('--delay', (i * 0.11).toFixed(2) + 's');
+        b.style.setProperty('--tx-mid', txMid);
+        b.style.setProperty('--ty-mid', tyMid);
+        b.style.setProperty('--tx-end', txEnd);
+        b.style.setProperty('--ty-end', tyEnd);
+        b.style.setProperty('--sc', (0.85 + Math.random() * 0.45).toFixed(2));
+        b.style.setProperty('--rot-start', (Math.random() * 30 - 15).toFixed(0) + 'deg');
+        b.style.setProperty('--rot-mid', (Math.random() * 36 - 18).toFixed(0) + 'deg');
+        b.style.setProperty('--rot-end', (Math.random() * 30 - 15).toFixed(0) + 'deg');
+        b.innerHTML = `
+          <svg viewBox="0 0 40 40" class="w-full h-full overflow-visible">
+            <defs>
+              <linearGradient id="bfGold${i}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff8dc"/>
+                <stop offset="50%" stop-color="#e5c17b"/>
+                <stop offset="100%" stop-color="#d4af37"/>
+              </linearGradient>
+            </defs>
+            <g class="butterfly-wing-l">
+              <path d="M20 20 C12 7, 2 8, 4 19 C5 25, 13 24, 20 21 Z" fill="url(#bfGold${i})" opacity="0.92"/>
+              <path d="M20 22 C13 24, 7 32, 12 35 C16 37, 19 30, 20 23 Z" fill="url(#bfGold${i})" opacity="0.82"/>
+            </g>
+            <g class="butterfly-wing-r">
+              <path d="M20 20 C28 7, 38 8, 36 19 C35 25, 27 24, 20 21 Z" fill="url(#bfGold${i})" opacity="0.92"/>
+              <path d="M20 22 C27 24, 33 32, 28 35 C24 37, 21 30, 20 23 Z" fill="url(#bfGold${i})" opacity="0.82"/>
+            </g>
+            <ellipse cx="20" cy="22" rx="1.2" ry="6" fill="#fff5cc"/>
+          </svg>
+        `;
+        fx.appendChild(b);
+      }
+
+      // Golden sparkle burst
+      for (let s = 0; s < 18; s++) {
+        const sp = document.createElement('span');
+        sp.className = 'burst-sparkle';
+        const angle = (Math.PI * 2 * s) / 18;
+        const dist = 60 + Math.random() * 140;
+        sp.style.left = '50%';
+        sp.style.top = '55%';
+        sp.style.setProperty('--sx', Math.round(Math.cos(angle) * dist) + 'px');
+        sp.style.setProperty('--sy', Math.round(Math.sin(angle) * dist - 60) + 'px');
+        sp.style.animationDelay = (Math.random() * 0.25).toFixed(2) + 's';
+        fx.appendChild(sp);
+      }
+
+      setTimeout(() => {
+        fx.remove();
+      }, 4500);
+    }
+
+    function openEnvelopeCover() {
+      const seal = document.getElementById('wax-seal-el');
+      if (seal) seal.classList.add('lit');
+      playWeddingMusic();
+      setTimeout(() => {
+        const cover = document.getElementById('envelope-cover');
+        if (cover) cover.classList.add('opened');
+        launchButterflyTransition();
+        startIntroSlideshow();
+        showMusicToggleTemporarily(4000);
+      }, 220);
+    }
+
+    function resetEnvelopeCover() {
+      skipIntroSlideshow(true);
+      const wrap = document.getElementById('music-toggle-wrap');
+      const btn = document.getElementById('btn-music-toggle');
+      if (wrap) wrap.classList.add('opacity-0', 'translate-y-3');
+      if (btn) { btn.classList.remove('pointer-events-auto'); btn.classList.add('pointer-events-none'); }
+      const cover = document.getElementById('envelope-cover');
+      if (cover) {
+        cover.classList.remove('opened');
+        cover.querySelectorAll('.cover-anim').forEach(el => {
+          el.style.animation = 'none';
+          void el.offsetWidth;
+          el.style.animation = '';
+        });
+      }
+      const seal = document.getElementById('wax-seal-el');
+      if (seal) seal.classList.remove('lit');
+      const slider = document.querySelector('.match-range');
+      if (slider) slider.value = 0;
+    }
+
+    function toggleFullscreenPreview() {
+      const frame = document.getElementById('royal-card-frame');
+      const exitBtn = document.getElementById('btn-exit-fullscreen');
+      if (!frame) return;
+      const isFull = frame.classList.toggle('is-fullscreen');
+      if (exitBtn) exitBtn.classList.toggle('hidden', !isFull);
+      document.body.style.overflow = isFull ? 'hidden' : '';
+    }
+
+    let introSlideTimer = null;
+    let introSlideIndex = 0;
+    const introSlideLabels = ['First Meet • ស្នេហ៍ដំបូង', 'Sweet Memories • អនុស្សាវរីយ៍', 'Pre-Wedding • រៀបចំពិធី', 'Forever Together • ជារៀងរហូត'];
+
+    function startIntroSlideshow() {
+      const overlay = document.getElementById('intro-slideshow');
+      const wrap = document.getElementById('intro-slides-wrap');
+      const barsWrap = document.getElementById('intro-progress-bars');
+      if (!overlay || !wrap || !barsWrap) return;
+
+      const photos = (state.template.introPhotos || []).filter(Boolean);
+      if (photos.length === 0) return;
+
+      const caption = document.getElementById('intro-couple-caption');
+      if (caption) caption.innerText = `${state.template.groom || 'កូនកំលោះ'} & ${state.template.bride || 'កូនក្រមុំ'}`;
+
+      wrap.innerHTML = photos.map((src, i) => `
+        <img src="${src}" onerror="this.src='https://placehold.co/480x760/5c0913/e5c17b?text=Photo+${i+1}'" class="intro-slide-img kb-${(i % 4) + 1} ${i === 0 ? 'is-active' : ''}" alt="Intro ${i+1}" />
+      `).join('');
+
+      barsWrap.innerHTML = photos.map((_, i) => `
+        <div class="h-1 flex-1 bg-white/25 rounded-full overflow-hidden">
+          <div id="intro-bar-${i}" class="h-full bg-gradient-to-r from-[#e5c17b] to-[#fff4cc]" style="width:0%"></div>
+        </div>
+      `).join('');
+
+      overlay.classList.add('active');
+      introSlideIndex = 0;
+      playIntroSlide(photos.length);
+    }
+
+    function playIntroSlide(total) {
+      clearTimeout(introSlideTimer);
+      const imgs = document.querySelectorAll('#intro-slides-wrap .intro-slide-img');
+      imgs.forEach((img, idx) => img.classList.toggle('is-active', idx === introSlideIndex));
+
+      const labelEl = document.getElementById('intro-slide-label');
+      const capBox = document.getElementById('intro-caption-box');
+      if (labelEl && capBox) {
+        labelEl.innerText = introSlideLabels[introSlideIndex % introSlideLabels.length];
+        capBox.classList.remove('intro-caption-anim');
+        void capBox.offsetWidth;
+        capBox.classList.add('intro-caption-anim');
+      }
+
+      for (let i = 0; i < total; i++) {
+        const bar = document.getElementById('intro-bar-' + i);
+        if (!bar) continue;
+        bar.style.animation = 'none';
+        bar.offsetHeight; // reflow
+        if (i < introSlideIndex) bar.style.width = '100%';
+        else if (i === introSlideIndex) bar.style.animation = 'introProgress 2.8s linear forwards';
+        else bar.style.width = '0%';
+      }
+
+      introSlideTimer = setTimeout(() => {
+        introSlideIndex++;
+        if (introSlideIndex < total) {
+          playIntroSlide(total);
+        } else {
+          skipIntroSlideshow();
+        }
+      }, 2800);
+    }
+
+    function skipIntroSlideshow(silent = false) {
+      clearTimeout(introSlideTimer);
+      const overlay = document.getElementById('intro-slideshow');
+      const wasActive = overlay && overlay.classList.contains('active');
+      if (overlay) overlay.classList.remove('active');
+      if (!silent && wasActive) {
+        launchButterflyTransition();
+      }
+    }
+
+    async function handleIntroPhotoUpload(event, idx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const result = await compressImageFile(file);
+        if (!Array.isArray(state.template.introPhotos)) {
+          state.template.introPhotos = [...defaultState.template.introPhotos];
+        }
+        state.template.introPhotos[idx] = result;
+        const introInput = document.getElementById('tpl-intro-' + (idx + 1));
+        if (introInput) introInput.value = '';
+        persistState();
+        showToast(`បានបញ្ចូលរូបថតលោតទី ${idx + 1}!`);
+      } catch (err) {
+        console.error('Intro upload error:', err);
+        showToast('មិនអាចបញ្ចូលរូបភាពបានទេ');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function compressImageFile(file, maxDim = 800, quality = 0.75) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = function(e) {
+          const dataUrl = e.target.result;
+          if (!file.type.startsWith('image/') || file.type === 'image/svg+xml' || dataUrl.length < 150000) {
+            resolve(dataUrl);
+            return;
+          }
+          const img = new Image();
+          img.onerror = () => resolve(dataUrl);
+          img.onload = function() {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const outType = file.type === 'image/png' ? 'image/webp' : 'image/jpeg';
+            let compressed = canvas.toDataURL(outType, quality);
+            if (!compressed || compressed === 'data:,') {
+              compressed = canvas.toDataURL('image/jpeg', quality);
+            }
+            resolve(compressed.length < dataUrl.length ? compressed : dataUrl);
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function autoCropKhqrDataUrl(dataUrl) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onerror = () => resolve(dataUrl);
+        img.onload = function() {
+          const w = img.width;
+          const h = img.height;
+          if (!w || !h) { resolve(dataUrl); return; }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          let data;
+          try {
+            data = ctx.getImageData(0, 0, w, h).data;
+          } catch (err) {
+            resolve(dataUrl);
+            return;
+          }
+          // Find the bright red KHQR banner in the upper-middle region
+          let xMin = w, xMax = 0, yTop = h, yRedMax = 0, redCount = 0;
+          const yStart = Math.floor(h * 0.10);
+          const yEnd = Math.floor(h * 0.65);
+          for (let y = yStart; y < yEnd; y++) {
+            for (let x = 0; x < w; x++) {
+              const idx = (y * w + x) * 4;
+              const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+              if (r > 170 && g < 75 && b < 75) {
+                redCount++;
+                if (x < xMin) xMin = x;
+                if (x > xMax) xMax = x;
+                if (y < yTop) yTop = y;
+                if (y > yRedMax) yRedMax = y;
+              }
+            }
+          }
+          const cardW = xMax - xMin + 1;
+          // Only crop if we detected a proper KHQR red banner (at least 25% of width, and image is taller than card)
+          if (redCount < 100 || cardW < w * 0.25 || h <= cardW * 1.45) {
+            resolve(dataUrl);
+            return;
+          }
+          const cardH = Math.min(h - yTop, Math.round(cardW * 1.34));
+          if (cardH < cardW * 0.9) {
+            resolve(dataUrl);
+            return;
+          }
+          const out = document.createElement('canvas');
+          out.width = cardW;
+          out.height = cardH;
+          out.getContext('2d').drawImage(img, xMin, yTop, cardW, cardH, 0, 0, cardW, cardH);
+          resolve(out.toDataURL('image/png'));
+        };
+        img.src = dataUrl;
+      });
+    }
+
+    async function cropCurrentQr() {
+      const current = state.template.qr;
+      if (!current) {
+        showToast('សូម Upload រូបភាព KHQR ជាមុនសិន');
+        return;
+      }
+      const cropped = await autoCropKhqrDataUrl(current);
+      if (cropped === current) {
+        showToast('រូបភាពនេះត្រូវបាន Crop រួចហើយ ឬមិនមែនទម្រង់ ABA KHQR');
+        return;
+      }
+      state.template.qr = cropped;
+      persistState();
+      applyTemplateToPreview();
+      showToast('បាន Crop យកតែកាត KHQR ដោយជោគជ័យ!');
+    }
+
+    async function handleImageUpload(event, field) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        let result = await compressImageFile(file);
+        if (field === 'qr') {
+          result = await autoCropKhqrDataUrl(result);
+        }
+        state.template[field] = result;
+        const fieldInputMap = {
+          photo: 'tpl-photo',
+          groomPhoto: 'tpl-groom-photo',
+          bridePhoto: 'tpl-bride-photo',
+          kbach: 'tpl-kbach-url',
+          bgPattern: 'tpl-bg-pattern',
+          qr: 'tpl-qr'
+        };
+        const inputId = fieldInputMap[field];
+        if (inputId) {
+          const el = document.getElementById(inputId);
+          if (el) el.value = '';
+        }
+        persistState();
+        applyTemplateToPreview();
+        showToast('បានបញ្ចូល និងរក្សាទុករូបភាពដោយជោគជ័យ!');
+      } catch (err) {
+        console.error('Image upload error:', err);
+        showToast('មិនអាចបញ្ចូលរូបភាពបានទេ');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    async function handleGalleryPhotoUpload(event, idx) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const result = await compressImageFile(file);
+        if (!Array.isArray(state.template.galleryPhotos)) {
+          state.template.galleryPhotos = [...defaultState.template.galleryPhotos];
+        }
+        state.template.galleryPhotos[idx] = result;
+        const galInput = document.getElementById('tpl-gal-' + (idx + 1));
+        if (galInput) galInput.value = '';
+        persistState();
+        applyTemplateToPreview();
+        showToast(`បានបញ្ចូលរូបកម្រងរូបភាពទី ${idx + 1}!`);
+      } catch (err) {
+        console.error('Gallery upload error:', err);
+        showToast('មិនអាចបញ្ចូលរូបភាពបានទេ');
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    function renderPreviewWishes() {
+      const list = document.getElementById('prev-wishes-list');
+      if (!list) return;
+      const wishes = state.template.wishes || [];
+      list.innerHTML = wishes.map(w => `
+        <div class="rounded-xl border border-[#e5c17b]/40 bg-[#3d060c]/60 p-3 shadow-sm">
+          <div class="text-xs font-bold text-[#fceabb] mb-1">${w.name}</div>
+          <div class="text-[11px] text-[#f6e3b4]/90 italic mb-1.5">"${w.msg}"</div>
+          <div class="text-[9px] text-[#e5c17b]/70 text-right">${w.time}</div>
+        </div>
+      `).join('');
+    }
+
+    function submitPreviewWish(e) {
+      e.preventDefault();
+      const name = document.getElementById('wish-guest-input').value.trim();
+      const msg = document.getElementById('wish-text-input').value.trim();
+      if (!name || !msg) return;
+      const now = new Date();
+      const time = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()} | ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      state.template.wishes = state.template.wishes || [];
+      state.template.wishes.unshift({ name, msg, time });
+      persistState();
+      renderPreviewWishes();
+      e.target.reset();
+      showToast('អរគុណសម្រាប់សារជូនពរ!');
+    }
+
+    function loadTemplateInputs() {
+      const t = state.template;
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val; };
+      setVal('tpl-monogram', t.monogram || 'ស & ល');
+      setVal('tpl-cover-guest', t.coverGuest || 'លោក សុខ រតនៈវិសាល និងភរិយា');
+      populateCoverGuestSelect();
+      setVal('tpl-groom', t.groom);
+      setVal('tpl-bride', t.bride);
+      setVal('tpl-groom-parents', t.groomParents);
+      setVal('tpl-bride-parents', t.brideParents);
+      setVal('tpl-date', t.date);
+      setVal('tpl-date-text', t.dateText);
+      setVal('tpl-venue', t.venue);
+      setVal('tpl-map', t.map);
+      setVal('tpl-photo', (t.photo && t.photo.startsWith('data:')) ? '' : (t.photo || ''));
+      setVal('tpl-groom-photo', (t.groomPhoto && t.groomPhoto.startsWith('data:')) ? '' : (t.groomPhoto || ''));
+      setVal('tpl-bride-photo', (t.bridePhoto && t.bridePhoto.startsWith('data:')) ? '' : (t.bridePhoto || ''));
+      setVal('tpl-kbach-url', (t.kbach && t.kbach.startsWith('data:')) ? '' : (t.kbach || ''));
+      setVal('tpl-bg-pattern', (t.bgPattern && t.bgPattern.startsWith('data:')) ? '' : (t.bgPattern || ''));
+      setVal('tpl-bank', t.bank);
+      setVal('tpl-music-url', t.musicUrl || defaultState.template.musicUrl);
+      setVal('tpl-qr', (t.qr && t.qr.startsWith('data:')) ? '' : (t.qr || ''));
+      const intro = t.introPhotos || defaultState.template.introPhotos;
+      [0, 1, 2, 3].forEach(i => {
+        setVal('tpl-intro-' + (i + 1), (intro[i] && intro[i].startsWith('data:')) ? '' : (intro[i] || ''));
+      });
+      const gallery = t.galleryPhotos || defaultState.template.galleryPhotos;
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => {
+        setVal('tpl-gal-' + (i + 1), (gallery[i] && gallery[i].startsWith('data:')) ? '' : (gallery[i] || ''));
+      });
+      setVal('tpl-schedule-day1', t.scheduleDay1Label || defaultState.template.scheduleDay1Label);
+      setVal('tpl-schedule-day2', t.scheduleDay2Label || defaultState.template.scheduleDay2Label);
+      if (!t.schedule || !Array.isArray(t.schedule)) {
+        state.template.schedule = JSON.parse(JSON.stringify(defaultState.template.schedule));
+      }
+      renderScheduleEditor();
+      applyTemplateToPreview();
+      initRoyalFx();
+    }
+
+    function renderScheduleEditor() {
+      const wrap = document.getElementById('tpl-schedule-editor');
+      if (!wrap) return;
+      const items = state.template.schedule || [];
+      wrap.innerHTML = items.map((item, idx) => {
+        const day = Number(item.day) === 2 ? 2 : 1;
+        return `
+        <div class="flex items-center gap-1.5">
+          <select onchange="updateScheduleItem(${idx}, 'day', Number(this.value))" class="px-2 py-1.5 text-[11px] font-bold border border-gray-200 rounded-xl bg-white shrink-0">
+            <option value="1" ${day === 1 ? 'selected' : ''}>ថ្ងៃ ១</option>
+            <option value="2" ${day === 2 ? 'selected' : ''}>ថ្ងៃ ២</option>
+          </select>
+          <input type="text" value="${item.time}" oninput="updateScheduleItem(${idx}, 'time', this.value)" placeholder="ម៉ោង..." class="w-1/3 px-2.5 py-1.5 text-xs border border-gray-200 rounded-xl" />
+          <input type="text" value="${item.title}" oninput="updateScheduleItem(${idx}, 'title', this.value)" placeholder="ឈ្មោះកម្មវិធី..." class="flex-1 px-2.5 py-1.5 text-xs border border-gray-200 rounded-xl" />
+          <button type="button" onclick="removeScheduleItem(${idx})" class="w-7 h-7 rounded-full text-rose-500 hover:bg-rose-50 flex items-center justify-center shrink-0" title="លុប">
+            <i class="fa-regular fa-trash-can text-xs"></i>
+          </button>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function updateScheduleItem(idx, field, value) {
+      if (!state.template.schedule || !state.template.schedule[idx]) return;
+      state.template.schedule[idx][field] = value;
+      persistState();
+      renderPreviewSchedule();
+    }
+
+    function addScheduleItem(day = 1) {
+      state.template.schedule = state.template.schedule || [];
+      state.template.schedule.push({
+        day: Number(day) === 2 ? 2 : 1,
+        time: 'ម៉ោង ០៨:០០ ព្រឹក',
+        title: 'កម្មវិធីថ្មី'
+      });
+      persistState();
+      renderScheduleEditor();
+      renderPreviewSchedule();
+    }
+
+    function removeScheduleItem(idx) {
+      if (!state.template.schedule) return;
+      state.template.schedule.splice(idx, 1);
+      persistState();
+      renderScheduleEditor();
+      renderPreviewSchedule();
+    }
+
+    function renderScheduleDayBlock(label, dayItems) {
+      if (!dayItems.length) return '';
+      const rowH = 76;
+      const totalH = dayItems.length * rowH;
+      const centerX = 160;
+      const swing = 18;
+
+      const pts = dayItems.map((_, idx) => ({
+        x: idx % 2 === 0 ? centerX + swing : centerX - swing,
+        y: idx * rowH + rowH / 2
+      }));
+
+      let pathD = `M ${centerX},4`;
+      let prevX = centerX;
+      let prevY = 4;
+      pts.forEach((p) => {
+        const midY = (prevY + p.y) / 2;
+        pathD += ` C ${prevX},${midY} ${p.x},${midY} ${p.x},${p.y}`;
+        prevX = p.x;
+        prevY = p.y;
+      });
+      const endY = totalH - 4;
+      const lastMidY = (prevY + endY) / 2;
+      pathD += ` C ${prevX},${lastMidY} ${centerX},${lastMidY} ${centerX},${endY}`;
+
+      const dotsSvg = pts.map((p) => `
+        <circle cx="${p.x}" cy="${p.y}" r="8" fill="#fceabb" opacity="0.22"></circle>
+        <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#fceabb" stroke="#d4af37" stroke-width="1.2"></circle>
+      `).join('');
+
+      const rowsHtml = dayItems.map((item, idx) => {
+        const isRight = idx % 2 === 0;
+        if (isRight) {
+          return `
+            <div class="grid grid-cols-2 items-center" style="height:${rowH}px;">
+              <div></div>
+              <div class="pl-7 pr-1 text-left">
+                <div class="font-moul text-[11px] text-[#f3d991] leading-snug">${item.time}</div>
+                <div class="text-[11px] text-[#fff8e7]/90 leading-snug mt-0.5">${item.title}</div>
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="grid grid-cols-2 items-center" style="height:${rowH}px;">
+              <div class="pr-7 pl-1 text-right">
+                <div class="font-moul text-[11px] text-[#f3d991] leading-snug">${item.time}</div>
+                <div class="text-[11px] text-[#fff8e7]/90 leading-snug mt-0.5">${item.title}</div>
+              </div>
+              <div></div>
+            </div>
+          `;
+        }
+      }).join('');
+
+      return `
+        <div>
+          <div class="text-center mb-4">
+            <div class="font-moul text-xs text-[#fceabb] drop-shadow-[0_2px_6px_rgba(0,0,0,0.5)]">${label}</div>
+            <div class="w-36 mx-auto flex items-center gap-2 mt-2">
+              <span class="h-px flex-1 bg-gradient-to-r from-transparent to-[#e5c17b]/80"></span>
+              <i class="fa-solid fa-diamond text-[7px] text-[#fceabb]"></i>
+              <span class="h-px flex-1 bg-gradient-to-l from-transparent to-[#e5c17b]/80"></span>
+            </div>
+          </div>
+          <div class="relative mx-auto" style="width:320px;height:${totalH}px;">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 320 ${totalH}" fill="none">
+              <path d="${pathD}" stroke="#e5c17b" stroke-opacity="0.7" stroke-width="1.3" stroke-linecap="round"/>
+              ${dotsSvg}
+            </svg>
+            <div class="relative z-10">${rowsHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPreviewSchedule() {
+      const list = document.getElementById('prev-schedule-list');
+      if (!list) return;
+      const items = state.template.schedule || defaultState.template.schedule;
+      const day1Items = items.filter(x => Number(x.day) !== 2);
+      const day2Items = items.filter(x => Number(x.day) === 2);
+      const day1Label = state.template.scheduleDay1Label || defaultState.template.scheduleDay1Label;
+      const day2Label = state.template.scheduleDay2Label || defaultState.template.scheduleDay2Label;
+
+      if (day1Items.length && day2Items.length) {
+        list.innerHTML = renderScheduleDayBlock(day1Label, day1Items) + renderScheduleDayBlock(day2Label, day2Items);
+      } else {
+        const onlyItems = day1Items.length ? day1Items : day2Items;
+        const onlyLabel = day1Items.length ? day1Label : day2Label;
+        list.innerHTML = renderScheduleDayBlock(onlyLabel, onlyItems);
+      }
+    }
+
+    function updateTemplatePreview() {
+      const getVal = (id, fallback) => { const el = document.getElementById(id); return el ? el.value : fallback; };
+      const photoUrl = getVal('tpl-photo', '').trim();
+      const groomPhotoUrl = getVal('tpl-groom-photo', '').trim();
+      const bridePhotoUrl = getVal('tpl-bride-photo', '').trim();
+      const kbachUrl = getVal('tpl-kbach-url', '').trim();
+      const bgPatternUrl = getVal('tpl-bg-pattern', '').trim();
+      const qrUrl = getVal('tpl-qr', '').trim();
+      const prevIntro = state.template.introPhotos || defaultState.template.introPhotos;
+      const introPhotos = [0, 1, 2, 3].map(i => {
+        const val = getVal('tpl-intro-' + (i + 1), '').trim();
+        return val || prevIntro[i] || defaultState.template.introPhotos[i];
+      });
+      const prevGallery = state.template.galleryPhotos || defaultState.template.galleryPhotos;
+      const galleryPhotos = [0, 1, 2, 3, 4, 5, 6, 7].map(i => {
+        const val = getVal('tpl-gal-' + (i + 1), '').trim();
+        return val || prevGallery[i] || defaultState.template.galleryPhotos[i];
+      });
+      state.template = {
+        ...state.template,
+        monogram: getVal('tpl-monogram', state.template.monogram),
+        coverGuest: getVal('tpl-cover-guest', state.template.coverGuest),
+        groom: getVal('tpl-groom', state.template.groom),
+        bride: getVal('tpl-bride', state.template.bride),
+        groomParents: getVal('tpl-groom-parents', state.template.groomParents),
+        brideParents: getVal('tpl-bride-parents', state.template.brideParents),
+        date: getVal('tpl-date', state.template.date),
+        dateText: getVal('tpl-date-text', state.template.dateText),
+        venue: getVal('tpl-venue', state.template.venue),
+        map: getVal('tpl-map', state.template.map),
+        photo: photoUrl || state.template.photo,
+        groomPhoto: groomPhotoUrl || state.template.groomPhoto,
+        bridePhoto: bridePhotoUrl || state.template.bridePhoto,
+        kbach: kbachUrl || state.template.kbach,
+        bgPattern: bgPatternUrl || state.template.bgPattern,
+        scheduleDay1Label: getVal('tpl-schedule-day1', state.template.scheduleDay1Label),
+        scheduleDay2Label: getVal('tpl-schedule-day2', state.template.scheduleDay2Label),
+        bank: getVal('tpl-bank', state.template.bank),
+        musicUrl: getVal('tpl-music-url', state.template.musicUrl || defaultState.template.musicUrl).trim(),
+        qr: qrUrl || state.template.qr,
+        introPhotos,
+        galleryPhotos
+      };
+      persistState();
+      applyTemplateToPreview();
+    }
+
+    function resetCustomKbach() {
+      state.template.kbach = '';
+      document.getElementById('tpl-kbach-url').value = '';
+      persistState();
+      applyTemplateToPreview();
+      showToast('បានត្រឡប់ទៅក្បាច់ខ្មែរដើមវិញ');
+    }
+
+    function resetBgPattern() {
+      state.template.bgPattern = '';
+      const el = document.getElementById('tpl-bg-pattern');
+      if (el) el.value = '';
+      persistState();
+      applyTemplateToPreview();
+      showToast('បានត្រឡប់ទៅផ្ទៃក្បាច់ដើមវិញ');
+    }
+
+    function populateCoverGuestSelect() {
+      const sel = document.getElementById('tpl-cover-guest-select');
+      if (!sel) return;
+      sel.innerHTML = `<option value="">-- ជ្រើសរើសពីបញ្ជីភ្ញៀវ (${state.guests.length}) --</option>` +
+        state.guests.map(g => `<option value="${g.name}">${g.name}</option>`).join('');
+    }
+
+    function selectCoverGuestFromList(guestName) {
+      if (!guestName) return;
+      document.getElementById('tpl-cover-guest').value = guestName;
+      updateTemplatePreview();
+      resetEnvelopeCover();
+      showToast(`បានប្តូរឈ្មោះលើគម្របទៅជា៖ ${guestName}`);
+      observeScrollPopElements();
+    }
+
+    function applyTemplateToPreview() {
+      const t = state.template;
+      const mono = t.monogram || 'ស & ល';
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+      const setSrc = (id, val) => { const el = document.getElementById(id); if (el) el.src = val; };
+      const monoEl = document.getElementById('cover-monogram');
+      if (monoEl) {
+        monoEl.className = 'font-moul text-lg sm:text-xl gold-text leading-loose mt-4 py-1 text-center whitespace-nowrap drop-shadow-[0_4px_12px_rgba(0,0,0,0.45)]';
+        monoEl.innerText = mono;
+      }
+      setText('prev-mid-monogram', mono.replace(/\s+/g, ''));
+      const customKbach = document.getElementById('cover-kbach-custom');
+      const defaultKbach = document.getElementById('cover-kbach-default');
+      if (customKbach && defaultKbach) {
+        if (t.kbach) {
+          customKbach.src = t.kbach;
+          customKbach.classList.remove('hidden');
+          defaultKbach.classList.add('hidden');
+        } else {
+          customKbach.classList.add('hidden');
+          defaultKbach.classList.remove('hidden');
+        }
+      }
+      setText('cover-guest-name', t.coverGuest || 'ភ្ញៀវកិត្តិយស');
+      setText('cover-date-text', t.dateText || '');
+      setText('prev-groom', t.groom || 'កូនកំលោះ');
+      setText('prev-bride', t.bride || 'កូនក្រមុំ');
+      setText('prev-groom-top', t.groom || 'កូនកំលោះ');
+      setText('prev-bride-top', t.bride || 'កូនក្រមុំ');
+      setText('prev-groom-parents', t.groomParents);
+      setText('prev-bride-parents', t.brideParents);
+      setText('prev-date-text', t.dateText);
+      setText('prev-venue', t.venue);
+      setText('prev-venue-map', t.venue);
+      const mapEl = document.getElementById('prev-map');
+      if (mapEl) mapEl.href = t.map || '#';
+      const photoSrc = t.photo || 'https://placehold.co/360x480/5c0913/e5c17b?text=Couple+Portrait';
+      setSrc('prev-photo', photoSrc);
+      setSrc('cover-couple-photo', photoSrc);
+      setSrc('prev-gal-1', t.groomPhoto || 'https://placehold.co/240x320/5c0913/e5c17b?text=Groom');
+      setSrc('prev-bride-img', t.bridePhoto || 'https://placehold.co/240x320/5c0913/e5c17b?text=Bride');
+      const gal = t.galleryPhotos || defaultState.template.galleryPhotos;
+      [0, 1, 2, 3, 4, 5, 6, 7].forEach(i => {
+        setSrc('gal-img-' + i, gal[i] || defaultState.template.galleryPhotos[i]);
+      });
+      setText('prev-bank', t.bank);
+      setSrc('prev-qr', t.qr || 'https://placehold.co/200x200/ffffff/4f0710?text=KHQR+Code');
+      const cardFrame = document.getElementById('royal-card-frame');
+      const coverEl = document.getElementById('envelope-cover');
+      if (cardFrame) {
+        cardFrame.style.backgroundImage = '';
+        cardFrame.style.backgroundSize = '';
+        cardFrame.style.backgroundRepeat = '';
+        cardFrame.style.backgroundPosition = '';
+        cardFrame.style.backgroundAttachment = '';
+      }
+      if (coverEl) {
+        if (t.bgPattern) {
+          coverEl.style.backgroundImage = `linear-gradient(rgba(77,8,17,0.38), rgba(46,3,8,0.52)), url("${t.bgPattern}")`;
+          coverEl.style.backgroundSize = 'cover';
+          coverEl.style.backgroundRepeat = 'no-repeat';
+          coverEl.style.backgroundPosition = 'center';
+        } else {
+          coverEl.style.backgroundImage = '';
+          coverEl.style.backgroundSize = '';
+          coverEl.style.backgroundRepeat = '';
+          coverEl.style.backgroundPosition = '';
+        }
+      }
+      if (t.date) {
+        const d = new Date(t.date);
+        if (!isNaN(d)) {
+          setText('prev-date-dots', `${String(d.getDate()).padStart(2,'0')} • ${String(d.getMonth()+1).padStart(2,'0')} • ${d.getFullYear()}`);
+        }
+      }
+      renderPreviewWishes();
+      renderPreviewSchedule();
+      updateCountdown();
+    }
+
+    function exportStandaloneWeddingCard() {
+      const t = state.template;
+      const html = `<!DOCTYPE html>
+<html lang="km"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${t.groom} & ${t.bride} | សិរីមង្គលអាពាហ៍ពិពាហ៍</title>
+<${'script'} src="https://cdn.tailwindcss.com"></${'script'}>
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@300;400;700&family=Great+Vibes&family=Moul&display=swap" rel="stylesheet">
+<style>body{font-family:'Battambang',sans-serif;background:#42050c;color:#f6e3b4;margin:0}.font-moul{font-family:'Moul',serif}.font-script{font-family:'Great Vibes',cursive}.gold-text{background:linear-gradient(135deg,#f9e7b2,#d4af57,#f3d991);-webkit-background-clip:text;-webkit-text-fill-color:transparent}</style>
+</head><body class="flex justify-center py-6 px-3">
+<div class="w-full max-w-md rounded-3xl border-2 border-[#e5c17b]/70 bg-gradient-to-b from-[#7d121f] via-[#5c0913] to-[#42050c] p-6 text-center shadow-2xl">
+  <p class="font-script text-5xl gold-text mb-2"></p>
+  <h1 class="font-moul text-lg gold-text mb-3">${t.groom} & ${t.bride}</h1>
+  <img src="${t.photo || 'https://placehold.co/360x480/5c0913/e5c17b?text=Couple+Portrait'}" class="w-56 h-72 object-cover object-[50%_30%] rounded-2xl border-2 border-[#e5c17b] mx-auto mb-5" />
+  <div class="grid grid-cols-2 gap-3 text-xs font-bold mb-4 whitespace-pre-line"><div>${t.groomParents}</div><div>${t.brideParents}</div></div>
+  <p class="text-sm font-bold text-[#e5c17b] mb-1">${t.dateText}</p>
+  <p class="text-xs mb-4">${t.venue}</p>
+  <a href="${t.map}" target="_blank" class="inline-block bg-[#e5c17b] text-[#3d060c] font-bold text-xs px-5 py-2 rounded-full mb-6">មើលផែនទី Google Maps</a>
+  <div class="bg-white rounded-2xl p-3 max-w-[240px] mx-auto border-2 border-[#e5c17b]/70 text-gray-800"><img src="${t.qr || 'https://placehold.co/200x200/ffffff/4f0710?text=KHQR+Code'}" class="w-full max-h-[300px] object-contain rounded-xl mb-2" /><p class="text-xs font-bold">${t.bank}</p></div>
+</div></${'body'}></${'html'}>`;
+      const blob = new Blob([html], { type: 'text/html' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'my-wedding-invitation.html';
+      a.click();
+      showToast('បានទាញយកឯកសារ my-wedding-invitation.html!');
+    }
+
+    function updateCountdown() {
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minsEl = document.getElementById('cd-mins');
+      const secsEl = document.getElementById('cd-secs');
+      if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
+      const target = new Date(state.template.date).getTime();
+      if (isNaN(target)) return;
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        daysEl.innerText = '00';
+        hoursEl.innerText = '00';
+        minsEl.innerText = '00';
+        secsEl.innerText = '00';
+        return;
+      }
+      daysEl.innerText = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      hoursEl.innerText = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      minsEl.innerText = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      secsEl.innerText = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+
+    function copyGeneralInviteLink() {
+      const url = `${window.location.origin}${window.location.pathname}#invite`;
+      copyTextToClipboard(url, 'បានចម្លងតំណភ្ជាប់អញ្ជើញ!');
+    }
+
+    // Safe clipboard copy helper that works inside sandboxed iframes
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        console.error('Copy failed:', err);
+        showToast('មិនអាចចម្លងតំណភ្ជាប់បានទេ សូមចម្លងដោយដៃ');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // ==========================================
+    // UTILS
+    // ==========================================
+    const galleryCaptions = [
+      'ស្នេហ៍ដំបូង',
+      'អនុស្សាវរីយ៍',
+      'រៀបចំពិធី',
+      'សច្ចាប្រណិធាន',
+      'ស្នាមញញឹម',
+      'ក្តីស្រឡាញ់',
+      'ថ្ងៃពិសេស',
+      'Forever Together • ជារៀងរហូត'
+    ];
+    let currentLightboxIdx = 0;
+
+    function openGalleryLightbox(idx) {
+      currentLightboxIdx = idx;
+      updateGalleryLightbox();
+      const m = document.getElementById('gallery-lightbox');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeGalleryLightbox() {
+      const m = document.getElementById('gallery-lightbox');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function stepGalleryLightbox(dir) {
+      currentLightboxIdx = (currentLightboxIdx + dir + 8) % 8;
+      updateGalleryLightbox();
+    }
+
+    function updateGalleryLightbox() {
+      const imgEl = document.getElementById('gal-img-' + currentLightboxIdx);
+      if (!imgEl) return;
+      document.getElementById('lightbox-img').src = imgEl.src;
+      document.getElementById('lightbox-caption').innerText = galleryCaptions[currentLightboxIdx] || '';
+      document.getElementById('lightbox-counter').innerText = `${currentLightboxIdx + 1} / 8`;
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 2800);
+    }
+
+    function openProfileToast() {
+      showToast('គណនី៖ My wedding Host');
+    }
+
+    // ==========================================
+    // GOOGLE SHEETS INTEGRATION (TWO-WAY SYNC)
+    // ==========================================
+    const SHEETS_URL_KEY = 'my_wedding_sheets_url';
+    const SHEETS_AUTOSYNC_KEY = 'my_wedding_sheets_autosync';
+    let sheetsSyncTimer = null;
+
+    function getSheetsUrl() {
+      return (localStorage.getItem(SHEETS_URL_KEY) || '').trim();
+    }
+
+    function isSheetsAutoSyncEnabled() {
+      const val = localStorage.getItem(SHEETS_AUTOSYNC_KEY);
+      return val === null ? true : val === 'true';
+    }
+
+    function updateAutoSaveBadge(statusText, stateType = 'idle') {
+      const badge = document.getElementById('autosave-badge');
+      const modalStatus = document.getElementById('sheets-status-text');
+      if (modalStatus && statusText) {
+        modalStatus.innerText = statusText;
+      }
+      if (!badge) return;
+      const url = getSheetsUrl();
+      if (!url) {
+        badge.innerHTML = '<i class="fa-solid fa-cloud-check text-emerald-500"></i><span>រក្សាទុកក្នុងម៉ាស៊ីន</span>';
+        return;
+      }
+      if (stateType === 'syncing') {
+        badge.innerHTML = '<i class="fa-solid fa-rotate fa-spin text-amber-500"></i><span>កំពុង Sync Sheets...</span>';
+      } else if (stateType === 'error') {
+        badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-rose-500"></i><span>Sheets Sync មានបញ្ហា</span>';
+      } else {
+        badge.innerHTML = '<i class="fa-solid fa-table text-emerald-600"></i><span>ភ្ជាប់ Google Sheets</span>';
+      }
+    }
+
+    function openSheetsModal() {
+      const savedUrl = getSheetsUrl();
+      const input = document.getElementById('sheets-url-input');
+      if (input) input.value = savedUrl;
+      const toggle = document.getElementById('sheets-autosync-toggle');
+      if (toggle) toggle.checked = isSheetsAutoSyncEnabled();
+      updateAutoSaveBadge(savedUrl ? 'បានភ្ជាប់ URL រួចរាល់' : 'មិនទាន់ភ្ជាប់');
+      const m = document.getElementById('sheets-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function toggleSheetsAutoSync() {
+      const toggle = document.getElementById('sheets-autosync-toggle');
+      localStorage.setItem(SHEETS_AUTOSYNC_KEY, toggle && toggle.checked ? 'true' : 'false');
+      showToast(toggle && toggle.checked ? 'បានបើក Auto-Sync ទៅ Google Sheets' : 'បានបិទ Auto-Sync');
+    }
+
+    function saveSheetsUrl() {
+      const url = (document.getElementById('sheets-url-input')?.value || '').trim();
+      localStorage.setItem(SHEETS_URL_KEY, url);
+      updateAutoSaveBadge(url ? 'បានរក្សាទុក URL' : 'មិនទាន់ភ្ជាប់');
+      showToast(url ? 'បានរក្សាទុក Google Sheets URL!' : 'បានលុប Google Sheets URL');
+    }
+
+    function copyAppsScriptCode() {
+      const script = `function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var data = JSON.parse(e.postData.contents);
+
+    function writeSheet(name, headers, rows) {
+      var sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+      sheet.clear();
+      sheet.appendRow(headers);
+      if (rows && rows.length > 0) {
+        sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+      }
+    }
+
+    writeSheet('Guests', ['ID', 'Name', 'Initials', 'Nickname', 'Group', 'Tag', 'Status', 'Wish', 'Note'],
+      (data.guests || []).map(function(g) {
+        return [g.id || '', g.name || '', g.initials || '', g.nickname || '', g.group || '', g.tag || '', g.status || '', g.wish || '', g.note || ''];
+      }));
+
+    writeSheet('Expenses', ['ID', 'Title', 'Category', 'Amount (USD)', 'Paid'],
+      (data.expenses || []).map(function(x) {
+        return [x.id || '', x.title || '', x.cat || '', Number(x.amount || 0), x.paid ? 'Paid' : 'Unpaid'];
+      }));
+
+    writeSheet('Gifts', ['ID', 'Guest Name', 'Amount', 'Currency', 'Method', 'Note'],
+      (data.gifts || []).map(function(g) {
+        return [g.id || '', g.name || '', Number(g.amount || 0), g.currency || 'USD', g.method || '', g.note || ''];
+      }));
+
+    writeSheet('Wishes', ['Name', 'Message', 'Time'],
+      (data.wishes || []).map(function(w) {
+        return [w.name || '', w.msg || '', w.time || ''];
+      }));
+
+    writeSheet('Settings', ['Key', 'Value'], [
+      ['capacity', String(data.capacity || 20)],
+      ['template', JSON.stringify(data.template || {})]
+    ]);
+
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, updatedAt: new Date().toISOString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  function readRows(name) {
+    var sheet = ss.getSheetByName(name);
+    if (!sheet || sheet.getLastRow() < 2) return [];
+    return sheet.getRange(2, 1, sheet.getLastRow() - 1, sheet.getLastColumn()).getValues();
+  }
+
+  var guests = readRows('Guests').filter(function(r) { return r[1]; }).map(function(r, i) {
+    return {
+      id: r[0] || ('g_' + i),
+      name: String(r[1] || ''),
+      initials: String(r[2] || ''),
+      nickname: String(r[3] || ''),
+      group: String(r[4] || ''),
+      tag: String(r[5] || ''),
+      status: String(r[6] || ''),
+      wish: String(r[7] || ''),
+      note: String(r[8] || '')
+    };
+  });
+
+  var expenses = readRows('Expenses').filter(function(r) { return r[1]; }).map(function(r, i) {
+    return {
+      id: r[0] || ('e_' + i),
+      title: String(r[1] || ''),
+      cat: String(r[2] || ''),
+      amount: Number(r[3] || 0),
+      paid: String(r[4]).toLowerCase() === 'paid'
+    };
+  });
+
+  var gifts = readRows('Gifts').filter(function(r) { return r[1]; }).map(function(r, i) {
+    return {
+      id: r[0] || ('gf_' + i),
+      name: String(r[1] || ''),
+      amount: Number(r[2] || 0),
+      currency: String(r[3] || 'USD'),
+      method: String(r[4] || ''),
+      note: String(r[5] || '')
+    };
+  });
+
+  var wishes = readRows('Wishes').filter(function(r) { return r[0] || r[1]; }).map(function(r) {
+    return { name: String(r[0] || ''), msg: String(r[1] || ''), time: String(r[2] || '') };
+  });
+
+  var capacity = 20;
+  var template = {};
+  readRows('Settings').forEach(function(r) {
+    if (r[0] === 'capacity') capacity = Number(r[1]) || 20;
+    if (r[0] === 'template' && r[1]) {
+      try { template = JSON.parse(r[1]); } catch (err) {}
+    }
+  });
+  if (wishes.length > 0) template.wishes = wishes;
+
+  return ContentService.createTextOutput(JSON.stringify({
+    ok: true,
+    state: { capacity: capacity, guests: guests, expenses: expenses, gifts: gifts, template: template }
+  })).setMimeType(ContentService.MimeType.JSON);
+}`;
+      copyTextToClipboard(script, 'បានចម្លងកូដ Google Apps Script រួចរាល់!');
+    }
+
+    function buildSheetsPayload() {
+      const tplClone = { ...state.template };
+      delete tplClone.wishes;
+      // Google Sheets cells have a 50,000 char limit; strip oversized base64 data URLs from template payload
+      Object.keys(tplClone).forEach(k => {
+        if (typeof tplClone[k] === 'string' && tplClone[k].startsWith('data:') && tplClone[k].length > 15000) {
+          delete tplClone[k];
+        } else if (Array.isArray(tplClone[k])) {
+          tplClone[k] = tplClone[k].map(item =>
+            typeof item === 'string' && item.startsWith('data:') && item.length > 10000 ? '' : item
+          );
+        }
+      });
+      if (JSON.stringify(tplClone).length > 45000) {
+        delete tplClone.introPhotos;
+        delete tplClone.galleryPhotos;
+      }
+      return {
+        capacity: state.capacity,
+        guests: state.guests,
+        expenses: state.expenses,
+        gifts: state.gifts,
+        wishes: state.template.wishes || [],
+        template: tplClone
+      };
+    }
+
+    function scheduleAutoSyncToSheets() {
+      const url = getSheetsUrl();
+      if (!url || !isSheetsAutoSyncEnabled()) return;
+      clearTimeout(sheetsSyncTimer);
+      sheetsSyncTimer = setTimeout(() => {
+        syncToGoogleSheets(true);
+      }, 1500);
+    }
+
+    async function syncToGoogleSheets(silent = false) {
+      const inputEl = document.getElementById('sheets-url-input');
+      const url = (silent ? getSheetsUrl() : (inputEl?.value || getSheetsUrl())).trim();
+      if (!url) {
+        if (!silent) showToast('សូមបញ្ចូល Google Apps Script Web App URL ជាមុនសិន');
+        return;
+      }
+      if (!silent) {
+        localStorage.setItem(SHEETS_URL_KEY, url);
+        showToast('កំពុងបញ្ជូនទិន្នន័យទៅ Google Sheets...');
+      }
+      updateAutoSaveBadge('កំពុងបញ្ជូនទិន្នន័យ...', 'syncing');
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(buildSheetsPayload())
+        });
+        const result = await res.json().catch(() => ({ ok: res.ok }));
+        if (!res.ok || result.ok === false) {
+          throw new Error(result.error || 'Sync failed');
+        }
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        updateAutoSaveBadge(`បាន Sync ចុងក្រោយនៅ ${nowStr}`, 'idle');
+        if (!silent) {
+          showToast('បាន Sync ទិន្នន័យទៅ Google Sheets ដោយជោគជ័យ!');
+          closeModal('sheets-modal');
+        }
+      } catch (err) {
+        console.error('Sheets sync error:', err);
+        updateAutoSaveBadge('មានបញ្ហាក្នុងការ Sync', 'error');
+        if (!silent) showToast('មានបញ្ហាក្នុងការភ្ជាប់ទៅ Google Sheets');
+      }
+    }
+
+    async function loadFromGoogleSheets(silent = false) {
+      const inputEl = document.getElementById('sheets-url-input');
+      const url = (silent ? getSheetsUrl() : (inputEl?.value || getSheetsUrl())).trim();
+      if (!url) {
+        if (!silent) showToast('សូមបញ្ចូល Google Apps Script Web App URL ជាមុនសិន');
+        return;
+      }
+      if (!silent) {
+        localStorage.setItem(SHEETS_URL_KEY, url);
+        showToast('កំពុងទាញយកទិន្នន័យពី Google Sheets...');
+      }
+      updateAutoSaveBadge('កំពុងទាញយកទិន្នន័យ...', 'syncing');
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data || !data.ok || !data.state) {
+          throw new Error('Invalid response from Google Sheets');
+        }
+        const r = data.state;
+        const hasRemoteData =
+          (r.guests && r.guests.length > 0) ||
+          (r.expenses && r.expenses.length > 0) ||
+          (r.gifts && r.gifts.length > 0) ||
+          (r.template && Object.keys(r.template).length > 0);
+
+        if (hasRemoteData) {
+          state = {
+            ...state,
+            capacity: r.capacity || state.capacity,
+            guests: r.guests && r.guests.length ? r.guests : state.guests,
+            expenses: r.expenses && r.expenses.length ? r.expenses : state.expenses,
+            gifts: r.gifts && r.gifts.length ? r.gifts : state.gifts,
+            template: {
+              ...state.template,
+              ...(r.template || {}),
+              wishes: (r.template && r.template.wishes && r.template.wishes.length)
+                ? r.template.wishes
+                : state.template.wishes
+            }
+          };
+          persistState(true);
+          renderGuests();
+          renderExpenses();
+          renderGifts();
+          loadTemplateInputs();
+        }
+        const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        updateAutoSaveBadge(`បានទាញយកនៅ ${nowStr}`, 'idle');
+        if (!silent) {
+          showToast('បានទាញយកទិន្នន័យពី Google Sheets ដោយជោគជ័យ!');
+          closeModal('sheets-modal');
+        }
+      } catch (err) {
+        console.error('Sheets load error:', err);
+        updateAutoSaveBadge('មិនអាចទាញយកទិន្នន័យបានទេ', 'error');
+        if (!silent) showToast('មិនអាចទាញយកទិន្នន័យពី Google Sheets បានទេ');
+      }
+    }
+
+    // ==========================================
+    // BACKGROUND MUSIC (YOUTUBE IFRAME API)
+    // ==========================================
+    let ytPlayer = null;
+    let ytApiReady = false;
+    let isMusicPlaying = false;
+    let pendingMusicPlay = false;
+    let musicHideTimer = null;
+
+    function showMusicToggleTemporarily(ms = 4000) {
+      const wrap = document.getElementById('music-toggle-wrap');
+      const btn = document.getElementById('btn-music-toggle');
+      const cover = document.getElementById('envelope-cover');
+      if (!wrap) return;
+      if (cover && !cover.classList.contains('opened')) {
+        wrap.classList.add('opacity-0', 'translate-y-3');
+        if (btn) { btn.classList.remove('pointer-events-auto'); btn.classList.add('pointer-events-none'); }
+        return;
+      }
+      wrap.classList.remove('opacity-0', 'translate-y-3');
+      if (btn) { btn.classList.remove('pointer-events-none'); btn.classList.add('pointer-events-auto'); }
+      clearTimeout(musicHideTimer);
+      musicHideTimer = setTimeout(() => {
+        wrap.classList.add('opacity-0', 'translate-y-3');
+        if (btn) { btn.classList.remove('pointer-events-auto'); btn.classList.add('pointer-events-none'); }
+      }, ms);
+    }
+
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    function updateMusicButtonUI(playing) {
+      isMusicPlaying = playing;
+      const btn = document.getElementById('btn-music-toggle');
+      const icon = document.getElementById('music-toggle-icon');
+      if (!btn || !icon) return;
+      if (playing) {
+        icon.className = 'fa-solid fa-volume-high text-xs text-white';
+        showMusicToggleTemporarily(3000);
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-xs text-white';
+        showMusicToggleTemporarily(4500);
+      }
+    }
+
+    function ensureYouTubePlayer() {
+      const videoId = extractYouTubeId(state.template.musicUrl || defaultState.template.musicUrl);
+      if (!videoId) return;
+      if (ytPlayer && typeof ytPlayer.loadVideoById === 'function') {
+        return;
+      }
+      if (!window.YT || !window.YT.Player) {
+        if (!document.getElementById('yt-iframe-api-script')) {
+          const tag = document.createElement('script');
+          tag.id = 'yt-iframe-api-script';
+          tag.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(tag);
+        }
+        return;
+      }
+      ytPlayer = new YT.Player('yt-music-player', {
+        height: '1',
+        width: '1',
+        videoId: videoId,
+        playerVars: {
+          autoplay: 0,
+          controls: 0,
+          loop: 1,
+          playlist: videoId,
+          playsinline: 1
+        },
+        events: {
+          onReady: (event) => {
+            ytApiReady = true;
+            event.target.setVolume(75);
+            if (pendingMusicPlay) {
+              pendingMusicPlay = false;
+              event.target.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              updateMusicButtonUI(true);
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              updateMusicButtonUI(false);
+            }
+          }
+        }
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = function() {
+      ensureYouTubePlayer();
+    };
+
+    function playWeddingMusic() {
+      const videoId = extractYouTubeId(state.template.musicUrl || defaultState.template.musicUrl);
+      if (!videoId) return;
+      pendingMusicPlay = true;
+      ensureYouTubePlayer();
+      if (ytPlayer && ytApiReady && typeof ytPlayer.playVideo === 'function') {
+        pendingMusicPlay = false;
+        ytPlayer.unMute();
+        ytPlayer.playVideo();
+      }
+    }
+
+    function toggleWeddingMusic() {
+      if (!ytPlayer || !ytApiReady) {
+        playWeddingMusic();
+        return;
+      }
+      if (isMusicPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.unMute();
+        ytPlayer.playVideo();
+      }
+    }
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      ensureYouTubePlayer();
+      showMusicToggleTemporarily(4500);
+      const scrollBox = document.getElementById('royal-scroll-container');
+      if (scrollBox) {
+        scrollBox.addEventListener('scroll', () => showMusicToggleTemporarily(3000), { passive: true });
+      }
+      updateDashboard();
+      renderGuests();
+      renderExpenses();
+      renderGifts();
+      loadTemplateInputs();
+      updateAutoSaveBadge();
+      if (getSheetsUrl() && isSheetsAutoSyncEnabled()) {
+        loadFromGoogleSheets(true);
+      }
+      // Auto-fill guest name from personalized ?to= link and open clean guest invitation view
+      const params = new URLSearchParams(window.location.search);
+      const invitedName = params.get('to');
+      if (invitedName) {
+        state.template.coverGuest = invitedName;
+        const input = document.getElementById('tpl-cover-guest');
+        if (input) input.value = invitedName;
+        applyTemplateToPreview();
+        switchTab('template');
+        resetEnvelopeCover();
+        const frame = document.getElementById('royal-card-frame');
+        if (frame) {
+          frame.classList.add('is-fullscreen');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+      setInterval(updateCountdown, 1000);
+    });
+  </script>
+</body>
+</html>
